@@ -1,0 +1,1240 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>โจ๊กบางกอก · ซื้อของ ต้นทุน งบ</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bai+Jamjuree:wght@500;600;700&family=IBM+Plex+Sans+Thai:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#241C13; --ink-2:#5C5142; --ink-3:#8C8171;
+  --paper:#EFF1E9; --card:#FFFFFF; --line:#DCDDD1; --line-2:#EEEFE7;
+  --ginger:#DE9A16; --onion:#4C7A38; --chili:#BE3E24; --cardblue:#3B5C7A;
+  --r:14px;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{background:var(--paper);color:var(--ink);font-family:"IBM Plex Sans Thai",system-ui,sans-serif;
+  font-size:15px;line-height:1.55;-webkit-text-size-adjust:100%;padding-bottom:92px}
+.wrap{max-width:1040px;margin:0 auto;padding:0 16px}
+
+header{background:var(--ink);color:#F6F4EC;padding:20px 0 16px}
+header .wrap{display:flex;align-items:flex-end;justify-content:space-between;gap:14px;flex-wrap:wrap}
+.brand{font-family:"Bai Jamjuree",sans-serif;font-weight:700;font-size:21px;line-height:1.2;letter-spacing:-.2px}
+.brand small{display:block;font-family:"IBM Plex Sans Thai",sans-serif;font-weight:400;font-size:12.5px;color:#B7AE9C;margin-top:2px}
+.ghost{background:transparent;color:#E6E1D4;border:1px solid #4C4234;border-radius:9px;
+  padding:7px 12px;font-family:inherit;font-size:13px;cursor:pointer}
+.ghost:hover{border-color:var(--ginger);color:var(--ginger)}
+
+.roundbar{background:#2F2519;color:#EDE8DB;border-top:1px solid #3D3223}
+.roundbar .wrap{display:flex;align-items:center;gap:12px;padding:9px 16px;flex-wrap:wrap}
+.roundbar b{font-family:"Bai Jamjuree",sans-serif;font-size:15px;font-weight:600}
+.roundbar span{font-size:12.5px;color:#A79C89}
+.arrow{background:#3D3223;border:0;color:#EDE8DB;width:30px;height:30px;border-radius:8px;
+  font-size:16px;line-height:1;cursor:pointer;font-family:inherit}
+.arrow:hover{background:var(--ginger);color:#241C13}
+
+nav{position:sticky;top:0;z-index:20;background:var(--paper);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;gap:2px;overflow-x:auto;scrollbar-width:none}
+nav .wrap::-webkit-scrollbar{display:none}
+.tab{appearance:none;background:none;border:0;border-bottom:2.5px solid transparent;
+  font-family:"Bai Jamjuree",sans-serif;font-weight:600;font-size:14.5px;color:var(--ink-3);
+  padding:13px 11px 11px;cursor:pointer;white-space:nowrap}
+.tab[aria-selected="true"]{color:var(--ink);border-bottom-color:var(--ginger)}
+
+section{display:none;padding:20px 0 8px}
+section.on{display:block}
+h2{font-family:"Bai Jamjuree",sans-serif;font-size:19px;font-weight:600;margin:0 0 3px}
+.lede{color:var(--ink-2);font-size:13.5px;margin:0 0 16px;max-width:66ch}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:15px;margin-bottom:13px}
+.card h3{font-family:"Bai Jamjuree",sans-serif;font-size:16px;font-weight:600;margin:0 0 12px;
+  display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.eyebrow{font-size:11px;font-weight:600;letter-spacing:.09em;text-transform:uppercase;color:var(--ink-3);margin:0 0 8px}
+
+.tbl{width:100%;border-collapse:collapse;font-size:14px}
+.tbl th{text-align:left;font-weight:600;font-size:11px;letter-spacing:.05em;text-transform:uppercase;
+  color:var(--ink-3);padding:0 6px 7px;border-bottom:1px solid var(--line);white-space:nowrap}
+.tbl td{padding:5px 6px;border-bottom:1px solid var(--line-2);vertical-align:middle}
+.tbl tr:last-child td{border-bottom:0}
+.num{font-family:"IBM Plex Mono",monospace;font-variant-numeric:tabular-nums;text-align:right;white-space:nowrap}
+.scroller{overflow-x:auto;margin:0 -3px}
+
+input,select{font-family:"IBM Plex Sans Thai",sans-serif;font-size:14px;color:var(--ink);
+  background:#FCFCF8;border:1px solid var(--line);border-radius:8px;padding:7px 9px;width:100%}
+input[type=number]{font-family:"IBM Plex Mono",monospace;text-align:right}
+input[type=date]{font-family:"IBM Plex Mono",monospace}
+input:focus,select:focus{outline:2px solid var(--ginger);outline-offset:1px}
+input[type=checkbox]{width:20px;height:20px;accent-color:var(--onion);cursor:pointer}
+label{display:block;font-size:12px;font-weight:500;color:var(--ink-2);margin-bottom:4px}
+.grid{display:grid;gap:10px}
+.g2{grid-template-columns:repeat(2,1fr)}.g3{grid-template-columns:repeat(3,1fr)}
+.g4{grid-template-columns:repeat(4,1fr)}.g5{grid-template-columns:repeat(5,1fr)}
+@media(max-width:680px){.g3,.g4,.g5{grid-template-columns:repeat(2,1fr)}}
+
+button.primary{background:var(--ink);color:#F6F4EC;border:0;border-radius:9px;
+  font-family:"Bai Jamjuree",sans-serif;font-weight:600;font-size:14px;padding:9px 16px;cursor:pointer}
+button.primary:hover{background:#3A2E20}
+button.mini{background:#F2F3EB;border:1px solid var(--line);border-radius:7px;color:var(--ink-2);
+  font-family:inherit;font-size:12.5px;padding:4px 9px;cursor:pointer;white-space:nowrap}
+button.mini:hover{border-color:var(--ink-3);color:var(--ink)}
+button.mini.act{background:var(--ink);color:#F6F4EC;border-color:var(--ink)}
+button.del{color:var(--chili);border-color:#E8CFC9;background:#FCF3F1}
+.row-actions{display:flex;gap:5px;justify-content:flex-end}
+
+.pill{display:inline-block;font-family:"IBM Plex Mono",monospace;font-size:11.5px;font-weight:500;padding:2px 7px;border-radius:20px}
+.ok{background:#E9F1E4;color:#2F5522}.warn{background:#FBF0DA;color:#8A5C05}.bad{background:#FAEBE7;color:#96301A}
+.none{background:#F0F0EA;color:#8C8171}
+.tag{display:inline-block;font-size:11.5px;padding:2px 8px;border-radius:6px;background:#F2F3EB;color:var(--ink-2);border:1px solid var(--line)}
+.tag.cardpay{background:#EDF2F6;color:var(--cardblue);border-color:#D3DFE8}
+
+.bar{height:8px;border-radius:20px;background:#E9EAE1;overflow:hidden;margin-top:6px}
+.bar i{display:block;height:100%;border-radius:20px;background:var(--onion);transition:width .35s ease}
+.bar i.w{background:var(--ginger)}.bar i.b{background:var(--chili)}
+
+details.acc{background:var(--card);border:1px solid var(--line);border-radius:var(--r);margin-bottom:11px;overflow:hidden}
+details.acc>summary{list-style:none;cursor:pointer;padding:13px 15px;display:flex;justify-content:space-between;
+  align-items:center;gap:12px;flex-wrap:wrap}
+details.acc>summary::-webkit-details-marker{display:none}
+details.acc[open]>summary{border-bottom:1px solid var(--line-2);background:#FAFAF4}
+.acc-t{font-family:"Bai Jamjuree",sans-serif;font-weight:600;font-size:15.5px}
+.acc-t em{font-style:normal;font-weight:400;font-size:13px;color:var(--ink-3);margin-left:8px}
+.acc-sum{font-family:"IBM Plex Mono",monospace;font-size:16px;font-weight:600}
+.acc-body{padding:14px 15px}
+.ihead{display:grid;grid-template-columns:24px 1fr 82px 68px 76px;gap:7px;padding:0 0 4px;
+  font-size:10.5px;font-weight:600;letter-spacing:.05em;text-transform:uppercase;color:var(--ink-3);border-bottom:1px solid var(--line)}
+.ihead span:nth-child(3),.ihead span:nth-child(4),.ihead span:nth-child(5){text-align:right}
+.item{display:grid;grid-template-columns:24px 1fr 82px 68px 76px;gap:7px;align-items:center;
+  padding:4px 0;border-bottom:1px solid var(--line-2)}
+.item:last-child{border-bottom:0}
+.item .nm{font-size:13.5px;line-height:1.25}
+.item .nm i{display:block;font-style:normal;font-size:11px;color:var(--ink-3)}
+.item.off .nm{color:var(--ink-3)}
+.item.off input[type=number]{opacity:.3}
+.item .lt{font-family:"IBM Plex Mono",monospace;font-size:13.5px;text-align:right;font-weight:500}
+.item input{padding:6px 7px;font-size:13.5px}
+.item.on{background:#FBFAF3}
+@media(max-width:620px){
+  .ihead{grid-template-columns:24px 1fr 70px 56px 64px;font-size:9.5px}
+  .item{grid-template-columns:24px 1fr 70px 56px 64px}
+  .item .nm{font-size:12.5px}
+}
+.searchrow{display:flex;gap:8px;align-items:center;margin-bottom:12px;flex-wrap:wrap}
+.searchrow input{flex:1;min-width:150px}
+.mprice{width:74px!important;padding:5px 6px!important;font-size:13px!important}
+.recipe{background:#FBFAF3;border:1px solid var(--ginger);border-radius:11px;padding:13px;margin-top:12px}
+
+.stats{display:grid;gap:10px;grid-template-columns:repeat(4,1fr)}
+@media(max-width:760px){.stats{grid-template-columns:repeat(2,1fr)}}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:13px 14px}
+.stat b{display:block;font-family:"Bai Jamjuree",sans-serif;font-size:21px;font-weight:700;letter-spacing:-.3px}
+.stat u{display:block;text-decoration:none;font-size:11.5px;letter-spacing:.05em;text-transform:uppercase;color:var(--ink-3);margin-bottom:3px}
+.stat em{font-style:normal;font-size:12px;color:var(--ink-2)}
+
+.gauge{display:flex;gap:20px;align-items:center;flex-wrap:wrap}
+.bowl{width:150px;flex:0 0 auto}
+.gauge-read{flex:1;min-width:180px}
+.big{font-family:"Bai Jamjuree",sans-serif;font-size:32px;font-weight:700;line-height:1;letter-spacing:-.5px}
+.big span{font-size:15px;font-weight:500;color:var(--ink-3);margin-left:3px}
+.gauge-note{font-size:13px;color:var(--ink-2);margin-top:8px;max-width:36ch}
+
+.dock{position:fixed;left:0;right:0;bottom:0;z-index:30;background:rgba(36,28,19,.97);color:#F1EEE4;
+  padding:9px 0 calc(9px + env(safe-area-inset-bottom));backdrop-filter:blur(6px)}
+.dock .wrap{display:flex;gap:18px;align-items:center;overflow-x:auto;scrollbar-width:none}
+.dock .wrap::-webkit-scrollbar{display:none}
+.dk{white-space:nowrap}
+.dk u{display:block;text-decoration:none;font-size:10.5px;letter-spacing:.07em;text-transform:uppercase;color:#A79C89}
+.dk b{font-family:"IBM Plex Mono",monospace;font-size:16px;font-weight:600}
+.empty{color:var(--ink-3);font-size:13.5px;padding:14px 2px;text-align:center;border:1px dashed var(--line);border-radius:10px}
+.hint{font-size:12.5px;color:var(--ink-3);margin-top:8px}
+textarea{width:100%;min-height:110px;font-family:"IBM Plex Mono",monospace;font-size:12px;
+  border:1px solid var(--line);border-radius:9px;padding:9px;background:#FCFCF8}
+.chk{display:flex;align-items:center;gap:7px;font-size:13px;color:var(--ink-2);cursor:pointer}
+.chk input{width:17px;height:17px}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <div class="brand">โจ๊กบางกอก<small>บิลซื้อของ · ต้นทุนต่อถ้วย · งบต่อรอบ</small></div>
+    <button class="ghost" id="btnBackup">สำรอง / กู้ข้อมูล</button>
+  </div>
+</header>
+
+<div class="roundbar"><div class="wrap">
+  <button class="arrow" id="prevR" aria-label="รอบก่อนหน้า">&lsaquo;</button>
+  <div><b id="roundLbl">–</b><br><span id="roundSub">–</span></div>
+  <button class="arrow" id="nextR" aria-label="รอบถัดไป">&rsaquo;</button>
+  <span id="saveTag" style="margin-left:auto;font-size:12px;color:#7FA36A">บันทึกอัตโนมัติ</span><button class="mini" id="thisR">รอบปัจจุบัน</button>
+</div></div>
+
+<nav><div class="wrap" role="tablist">
+  <button class="tab" role="tab" data-t="buy" aria-selected="true">ซื้อของ</button>
+  <button class="tab" role="tab" data-t="list" aria-selected="false">ลิสต์ของ</button>
+  <button class="tab" role="tab" data-t="cost" aria-selected="false">เมนู &amp; ต้นทุน</button>
+  <button class="tab" role="tab" data-t="bud" aria-selected="false">งบต่อรอบ</button>
+  <button class="tab" role="tab" data-t="sum" aria-selected="false">สรุป &amp; บัตรเครดิต</button>
+</div></nav>
+
+<div class="wrap">
+
+<!-- ============ ซื้อของ ============ -->
+<section id="s-buy">
+  <h2>บันทึกการซื้อของ</h2>
+  <p class="lede">กดสร้างบิล เลือกกลุ่ม แล้วติ๊กของที่ซื้อ กรอกราคาต่อหน่วยกับจำนวน ระบบคูณและรวมยอดให้ ยอดจะเข้าไปหักงบของกลุ่มนั้นและอัปเดตต้นทุนต่อถ้วยเอง</p>
+
+  <div class="card">
+    <h3>สร้างบิลใหม่</h3>
+    <div class="grid g4">
+      <div><label for="tDate">วันที่ซื้อ</label><input id="tDate" type="date"></div>
+      <div><label for="tGrp">กลุ่ม</label><select id="tGrp"></select></div>
+      <div><label for="tPay">จ่ายด้วย</label><select id="tPay"></select></div>
+      <div style="display:flex;align-items:end"><button class="primary" id="addTrip" style="width:100%">สร้างบิล</button></div>
+    </div>
+  </div>
+
+  <div id="tripList"></div>
+  <div id="tripEmpty" class="empty" hidden>รอบนี้ยังไม่มีบิล กดสร้างบิลใหม่ด้านบน</div>
+  <div class="card" id="grpSummary"></div>
+</section>
+
+<!-- ============ ลิสต์ของ ============ -->
+<section id="s-list">
+  <h2>ลิสต์ของแยกตามกลุ่ม</h2>
+  <p class="lede">ลิสต์นี้ดึงมาจากบิลจริงที่คุณส่งให้ ยังไม่ใส่ราคา เพราะราคากรอกตอนติ๊กในแต่ละบิล ช่องปริมาณกับหน่วยใช้คิดต้นทุนต่อถ้วยเท่านั้น</p>
+
+  <div class="card">
+    <h3>เพิ่มของเข้าลิสต์</h3>
+    <div class="grid g4">
+      <div><label for="nName">ชื่อของ</label><input id="nName" placeholder="หมูบด"></div>
+      <div><label for="nGrp">กลุ่ม</label><select id="nGrp"></select></div>
+      <div><label for="nQty">1 หน่วยซื้อได้ปริมาณ</label><input id="nQty" type="number" step="0.01" placeholder="1000"></div>
+      <div><label for="nUnit">หน่วยย่อย</label><input id="nUnit" placeholder="กรัม"></div>
+    </div>
+    <div style="margin-top:11px;display:flex;gap:8px;flex-wrap:wrap">
+      <button class="primary" id="addItem">เพิ่มเข้าลิสต์</button>
+      <button class="mini" id="addGrp">+ เพิ่มกลุ่ม</button>
+      <button class="mini" id="addPay">+ เพิ่มวิธีจ่าย</button>
+    </div>
+  </div>
+
+  <div id="listByGroup"></div>
+</section>
+
+<!-- ============ เมนู & ต้นทุน ============ -->
+<section id="s-cost">
+  <h2>เมนูและต้นทุนต่อถ้วย</h2>
+  <p class="lede">เมนูทั้งหมดใส่ไว้แล้วจากป้ายหน้าร้านและแอป แก้ราคาได้ทุกช่อง กดปุ่ม "สูตร" เพื่อผูกวัตถุดิบที่ใช้ต่อ 1 ถ้วย แล้วต้นทุนกับกำไรจะคำนวณให้เอง</p>
+
+  <div class="card">
+    <h3>ตั้งค่าร่วม</h3>
+    <div class="grid g3">
+      <div><label for="gp">GP แอปเดลิเวอรี (%)</label><input id="gp" type="number" step="1"></div>
+      <div><label for="targetFC">Food cost ที่ตั้งเป้า (%)</label><input id="targetFC" type="number" step="1"></div>
+      <div><label for="labor">ค่าแรง+แก๊สเฉลี่ยต่อถ้วย</label><input id="labor" type="number" step="0.25"></div>
+    </div>
+    <p class="hint" id="recipeProgress"></p>
+  </div>
+
+  <div class="card">
+    <h3>เพิ่มเมนูใหม่</h3>
+    <div class="grid g5">
+      <div><label for="mName">ชื่อเมนู</label><input id="mName" placeholder="โจ๊กปูอัด"></div>
+      <div><label for="mCat">หมวดเมนู</label><select id="mCat"></select></div>
+      <div><label for="mPrice">ราคาหน้าร้าน</label><input id="mPrice" type="number" step="1" placeholder="55"></div>
+      <div><label for="mG">ราคาในแอป</label><input id="mG" type="number" step="1" placeholder="65"></div>
+      <div style="display:flex;align-items:end"><button class="primary" id="addMenu" style="width:100%">เพิ่ม</button></div>
+    </div>
+    <div style="margin-top:10px"><button class="mini" id="addMcat">+ เพิ่มหมวดเมนู</button></div>
+  </div>
+
+  <div id="menuList"></div>
+</section>
+
+<!-- ============ งบต่อรอบ ============ -->
+<section id="s-bud">
+  <h2>งบต่อรอบ แยกตามกลุ่ม</h2>
+  <p class="lede">ตั้งวงเงินแต่ละกลุ่มต่อ 1 รอบ ช่องใช้ไปแล้วดึงจากบิลอัตโนมัติ ตัวเลขงบที่ใส่ไว้เป็นแค่ค่าเริ่มต้นที่ประมาณจากบิลของคุณ ปรับได้ตามจริง</p>
+  <div id="budList"></div>
+  <div class="card" id="budTotal"></div>
+</section>
+
+<!-- ============ สรุป ============ -->
+<section id="s-sum">
+  <h2>สรุปรอบนี้</h2>
+  <p class="lede">ตัวเลขทั้งหมดคิดจากบิลและงบของรอบที่เลือกไว้ด้านบน</p>
+
+  <div class="stats" style="margin-bottom:13px">
+    <div class="stat"><u>จ่ายไปแล้วรอบนี้</u><b id="kSpent">–</b><em id="kSpentSub">–</em></div>
+    <div class="stat"><u>งบคงเหลือ</u><b id="kLeft">–</b><em id="kLeftSub">–</em></div>
+    <div class="stat"><u>กำไรเฉลี่ย / จาน</u><b id="kProfit">–</b><em id="kProfitSub">เฉพาะเมนูที่ใส่สูตรแล้ว</em></div>
+    <div class="stat"><u>จุดคุ้มทุน</u><b id="kBE">–</b><em id="kBESub">จาน / วัน</em></div>
+  </div>
+
+  <div class="card">
+    <p class="eyebrow">Food cost เฉลี่ยของร้าน</p>
+    <div class="gauge">
+      <svg class="bowl" viewBox="0 0 200 150" role="img" aria-labelledby="bowlLbl">
+        <title id="bowlLbl">ระดับ Food cost เทียบเป้าหมาย</title>
+        <defs><clipPath id="clipBowl"><path d="M18,34 L182,34 C176,110 142,142 100,142 C58,142 24,110 18,34 Z"/></clipPath></defs>
+        <rect id="fill" x="0" y="142" width="200" height="0" fill="var(--onion)" clip-path="url(#clipBowl)"/>
+        <path d="M18,34 L182,34 C176,110 142,142 100,142 C58,142 24,110 18,34 Z" fill="none" stroke="var(--ink)" stroke-width="3"/>
+        <line x1="8" y1="34" x2="192" y2="34" stroke="var(--ink)" stroke-width="4" stroke-linecap="round"/>
+        <line id="targetLine" x1="18" y1="100" x2="182" y2="100" stroke="var(--chili)" stroke-width="1.6" stroke-dasharray="5 4"/>
+        <text id="targetTxt" x="186" y="98" font-size="10" fill="var(--chili)" text-anchor="end" font-family="IBM Plex Mono,monospace">เป้า</text>
+      </svg>
+      <div class="gauge-read">
+        <div class="big" id="fcBig">–<span>%</span></div>
+        <div class="gauge-note" id="fcNote">ยังไม่มีเมนูที่ใส่สูตร</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h3>Food cost แยกหมวดเมนู</h3>
+    <div class="scroller"><table class="tbl" id="mcatTbl"></table></div>
+  </div>
+
+  <div class="card">
+    <h3>ราคาของย้อนหลัง</h3>
+    <p class="hint" style="margin:-6px 0 11px">เลือกของที่อยากดูว่าราคาขึ้นลงยังไงในแต่ละบิล</p>
+    <div style="margin-bottom:11px"><select id="histSel"></select></div>
+    <div class="scroller"><table class="tbl" id="histTbl"></table></div>
+    <div id="histEmpty" class="empty" hidden>ของชิ้นนี้ยังไม่เคยถูกบันทึกในบิล</div>
+  </div>
+
+  <div class="card">
+    <h3>ยอดบัตรเครดิตที่ต้องจ่าย</h3>
+    <p class="hint" style="margin:-6px 0 12px">รอบบัตร: ซื้อวันที่ 11 ถึง 10 ของเดือนถัดไป กำหนดชำระวันที่ 25 ของเดือนที่ปิดรอบ · แยกตามบัตรแต่ละใบ</p>
+    <div class="scroller"><table class="tbl" id="cardTbl"></table></div>
+    <div id="cardEmpty" class="empty" hidden>ยังไม่มีบิลที่จ่ายด้วยบัตรเครดิต</div>
+  </div>
+
+  <div class="card">
+    <h3>เป้ายอดขาย</h3>
+    <div class="grid g3">
+      <div><label for="days">วันเปิดร้าน / รอบ</label><input id="days" type="number" step="1"></div>
+      <div><label for="profitTarget">กำไรที่อยากได้ / รอบ</label><input id="profitTarget" type="number" step="500"></div>
+      <div><label for="needBowls">ต้องขายรวม</label><input id="needBowls" readonly></div>
+    </div>
+    <p class="hint" id="needNote"></p>
+  </div>
+</section>
+
+<section id="s-backup">
+  <h2>สำรองและกู้ข้อมูล</h2>
+  <p class="lede">ข้อมูลบันทึกอัตโนมัติทุกครั้งที่พิมพ์อยู่แล้ว ส่วนตรงนี้ไว้เก็บสำเนาถาวร กด <b>บันทึกเป็นไฟล์</b> จะได้ไฟล์ .json เก็บใน Files หรือส่งเข้า LINE ตัวเองได้ ถ้าเปลี่ยนเครื่องหรือล้าง Safari ให้กด <b>เปิดไฟล์ที่เคยบันทึก</b> ข้อมูลจะกลับมาทั้งหมด</p>
+  <div class="card">
+    <textarea id="dump"></textarea>
+    <div style="display:flex;gap:8px;margin-top:10px;flex-wrap:wrap">
+      <button class="primary" id="btnDownload">บันทึกเป็นไฟล์</button>
+      <label class="mini" for="fileIn" style="display:inline-flex;align-items:center">เปิดไฟล์ที่เคยบันทึก</label>
+      <input id="fileIn" type="file" accept=".json,application/json" style="display:none">
+      <button class="mini" id="btnCopy">คัดลอก</button>
+      <button class="mini" id="btnRestore">กู้ข้อมูลจากข้อความนี้</button>
+      <button class="mini del" id="btnReset">ล้างข้อมูลทั้งหมด</button>
+      <button class="mini" id="btnClose">กลับ</button>
+    </div>
+    <p class="hint" id="bkNote"></p>
+  </div>
+</section>
+
+</div>
+
+<div class="dock"><div class="wrap">
+  <div class="dk"><u>จ่ายรอบนี้</u><b id="dSpent">–</b></div>
+  <div class="dk"><u>งบใช้ไป</u><b id="dBud">–</b></div>
+  <div class="dk"><u>Food cost</u><b id="dFC">–</b></div>
+  <div class="dk"><u>สูตรที่ใส่แล้ว</u><b id="dRec">–</b></div>
+</div></div>
+
+<script>
+/* ===== storage ===== */
+const KEY='jokcost-v5';
+async function readStore(){
+  try{ if(window.storage&&window.storage.get){const r=await window.storage.get(KEY); if(r&&r.value)return JSON.parse(r.value);} }catch(e){}
+  try{ const s=localStorage.getItem(KEY); if(s)return JSON.parse(s); }catch(e){}
+  return null;
+}
+async function writeStore(o){
+  const s=JSON.stringify(o);
+  try{ if(window.storage&&window.storage.set) await window.storage.set(KEY,s); }catch(e){}
+  try{ localStorage.setItem(KEY,s); }catch(e){}
+}
+
+/* ===== วันที่และรอบ ===== */
+const TH_M=['ม.ค.','ก.พ.','มี.ค.','เม.ย.','พ.ค.','มิ.ย.','ก.ค.','ส.ค.','ก.ย.','ต.ค.','พ.ย.','ธ.ค.'];
+const pad=n=>String(n).padStart(2,'0');
+const iso=d=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
+const parseISO=s=>{const a=String(s).split('-').map(Number);return new Date(a[0],a[1]-1,a[2]);};
+const thDate=s=>{const d=parseISO(s);return d.getDate()+' '+TH_M[d.getMonth()]+' '+String(d.getFullYear()+543).slice(2);};
+function roundKeyOf(dateStr){
+  const d=parseISO(dateStr); let y=d.getFullYear(),m=d.getMonth();
+  if(d.getDate()<6){ m--; if(m<0){m=11;y--;} }
+  return y+'-'+pad(m+1);
+}
+const roundStart=k=>{const a=k.split('-').map(Number);return new Date(a[0],a[1]-1,6);};
+const roundEnd=k=>{const a=k.split('-').map(Number);return new Date(a[0],a[1],5);};
+function roundLabel(k){const a=roundStart(k),b=roundEnd(k);
+  return a.getDate()+' '+TH_M[a.getMonth()]+' – '+b.getDate()+' '+TH_M[b.getMonth()]+' '+String(b.getFullYear()+543).slice(2);}
+function shiftRound(k,n){const a=k.split('-').map(Number);const d=new Date(a[0],a[1]-1+n,1);return d.getFullYear()+'-'+pad(d.getMonth()+1);}
+const inRound=(dateStr,k)=>roundKeyOf(dateStr)===k;
+function cardCycle(dateStr){
+  const d=parseISO(dateStr); let y=d.getFullYear(),m=d.getMonth();
+  if(d.getDate()>10){ m++; if(m>11){m=0;y++;} }
+  const om=m-1<0?11:m-1, oy=m-1<0?y-1:y;
+  return {key:y+'-'+pad(m+1),open:new Date(oy,om,11),close:new Date(y,m,10),due:new Date(y,m,25)};
+}
+
+/* ===== state ===== */
+const uid=()=>Math.random().toString(36).slice(2,9);
+const GROUPS=['โกโฮเซล','แมคโคร','เมืองใหม่','โจ๊ก JBK','จ่ายตรง / อื่น ๆ'];
+const PAYS=['เงินสด / โอน','บัตร 5752','บัตร 9532','เครดิตร้าน (จ่ายทีหลัง)'];
+const MCATS=['โจ๊ก','ก๋วยจั๊บ','ข้าวต้ม','ข้าว','ต้มเลือดหมู','ไข่กระทะ','ของทานเล่น','ขนมหวาน','โปรโมชั่น','เพิ่มเติม / ท็อปปิ้ง'];
+const SEED_BUDGET={'โกโฮเซล':16000,'แมคโคร':6000,'เมืองใหม่':6000,'โจ๊ก JBK':7000,'จ่ายตรง / อื่น ๆ':18000};
+
+function seed(){
+  const items=[];
+  const I=(name,group,qty,unit)=>items.push({id:uid(),name:name,group:group,qty:qty,unit:unit,price:0});
+  const G='โกโฮเซล';
+  I('ปลากะพงขาว 1-3 กก./ตัว',G,45,'ชิ้น');
+  I('หัวไหล่หมู (ทำหมูตุ๋น/หมูกรอบ)',G,66.67,'ชิ้น');
+  I('กุ้งขาว 21-25 ตัว/กก.',G,23,'ตัว');
+  I('กุ้งขาว 31-40 ตัว/กก.',G,35,'ตัว');
+  I('กระเพาะหมูลวก',G,66.67,'ชิ้น');
+  I('ตับหมู',G,35,'ชิ้น');
+  I('ไส้หมู',G,33.33,'ชิ้น');
+  I('FZ หมูบดมัน 20% แพ็ค 1 กก.',G,1000,'กรัม');
+  I('FZ หมูบดมัน 10% เอชอยซ์ แพ็ค 1 กก.',G,1000,'กรัม');
+  I('กุนเชียงหมู 6 ผูกเชือก พรวิภา 500 ก.',G,500,'กรัม');
+  I('ไข่เค็มต้ม 20 ฟอง',G,20,'ฟอง');
+  I('เส้นก๋วยจั๊บ ตรามหาชัย 1 กก.',G,1000,'กรัม');
+  I('เส้นหมี่ไวไวอบแห้ง 180 ก. X12',G,12,'ห่อ');
+  I('แป้งมันสำปะหลัง ตราใบหยก 1 กก.',G,1000,'กรัม');
+  I('ข้าวสาร (กระสอบ 45 โล)',G,45000,'กรัม');
+  I('น้ำก๋วยเตี๋ยวเข้มข้นฟ้าไทย น้ำใส 350ก. X6',G,6,'ขวด');
+  I('น้ำมันปาล์มถุงเติม ไข่เฮง 1 ล. X12 (ลัง)',G,12,'ลิตร');
+  I('หอมเจียว ซุปเปอร์เซฟ 500 ก.',G,500,'กรัม');
+  I('ผงชูรส อากาเนะ 1 กก.',G,1000,'กรัม');
+  I('ผงปรุงรส รสดี รสไก่ 800 ก.',G,800,'กรัม');
+  I('ชุดต้มตุ๋น แผง ศิริเรือง 30ก. 10 ซอง',G,10,'ซอง');
+  I('เก๋ากี้แดง ปราชญา 500 ก.',G,500,'กรัม');
+  I('เนยแท้เค็ม อลาวรี่ 200 ก.',G,200,'กรัม');
+  I('พริกน้ำส้ม เอ ชอยซ์ 7ก. X50 ซอง',G,50,'ซอง');
+  I('พริกป่น & น้ำตาล ไร่ทิพย์',G,1,'ชุด');
+  I('ชามกลม EX45 (ถ้วยก๋วยเตี๋ยว) 1X50',G,50,'ใบ');
+  I('กล่อง PP ใส + ฝา 750CC 2 ช่อง',G,1,'แพ็ค');
+  I('กล่องอาหาร ซุปเปอร์เซฟ 500 มล. 1X25',G,25,'ใบ');
+  I('ช้อน+ส้อมดำ แพ็คคู่ ยาว 6 นิ้ว 1X50',G,50,'คู่');
+  I('ตะเกียบไม้ไผ่ ซุปเปอร์เซฟ 20 ซม. 500 คู่',G,500,'คู่');
+  I('ถุงหูหิ้วหนา HDPE 8X16 นิ้ว 1 กก.',G,1,'กก.');
+  I('ถุงหูหิ้วหนา HDPE 6X14 นิ้ว 1 กก.',G,1,'กก.');
+  I('ถุงซิปใส่ซอส SUNZIP 5X7 ซม. 200 ใบ',G,200,'ใบ');
+  I('กระดาษเช็ดปากป๊อปอัพ ซิลค์ 50 แผ่น 1X30',G,30,'ห่อ');
+  I('น้ำยาล้างจาน โปรเซฟ 3600 มล.',G,3600,'มล.');
+  I('วิซ ถูพื้น ทรีดี ม่วง 5200 มล.',G,5200,'มล.');
+  I('แอทแทค อีซี่ แมชชีน เลิฟลี่จอย 600 ก.',G,600,'กรัม');
+  I('ถุงขยะดำหนาพิเศษ ฮีโร่ 30X40 นิ้ว 1 กก.',G,1,'กก.');
+  I('ถุงมือยางซาโตรี่ มีแป้ง ไซส์ M 1X100',G,100,'ชิ้น');
+
+  const M='แมคโคร';
+  I('หมูบดแช่แข็ง เซพแพ็ค 1 กก.',M,1000,'กรัม');
+  I('เอโร่ หมูบดผสมมัน 20% แช่แข็ง 1 กก.',M,1000,'กรัม');
+  I('กระเพาะหมูลวก 1 กก.',M,1,'กก.');
+  I('ซีพี เลือดหมูพาสเจอร์ไรซ์ 400 ก.',M,20,'ชิ้น');
+  I('มหาชัย เส้นก๋วยจั๊บ 1 กก.',M,1000,'กรัม');
+  I('ออร์คิด บัตเตอร์เบลนด์ เนยจืด 200 ก.',M,200,'กรัม');
+  I('เอโร่ น้ำมันงา 650 มล.',M,650,'มล.');
+  I('แม่ประนอม น้ำจิ้มไก่ 980 ก. X3',M,3,'ขวด');
+  I('รวมรส น้ำส้มพริกดองตำ 7 มล. X50',M,50,'ซอง');
+  I('เอโร่ พริกน้ำส้ม 7 ก. X50',M,50,'ซอง');
+  I('เอโร่ พริกขี้หนูสวนป่นและน้ำตาลทราย 50 ชุด',M,50,'ชุด');
+  I('เซพแพ็ค กล่องอาหารพร้อมฝา PP ใส 520 มล.',M,25,'ใบ');
+  I('เซพแพ็ค กล่องอาหารฝาพับ PP ใส 500 มล.',M,25,'ใบ');
+  I('เซพแพ็ค ชามกลมพร้อมฝา PP สีดำ 900 มล.',M,25,'ใบ');
+  I('เอโร่ ชามกลมซากุระ PP พร้อมฝา X25',M,25,'ใบ');
+  I('เอโร่ ช้อนสั้น ห่อพลาสติก สีขาว 80 คัน',M,80,'คัน');
+  I('เอโร่ ส้อมจิ้มผลไม้ PS 3 นิ้ว 500 ชิ้น',M,500,'ชิ้น');
+  I('เอโร่ หลอดกาแฟสั้น 215 ชิ้น X10',M,2150,'ชิ้น');
+  I('เอโร่ ถุงพลาสติก ร้อน-เย็น HD 6X9 นิ้ว 1 กก.',M,1,'กก.');
+  I('เอโร่ ถุงร้อน 3X5 นิ้ว 1 กก.',M,1,'กก.');
+  I('เอโร่ ถุงร้อน 5X8 นิ้ว 1 กก.',M,1,'กก.');
+  I('เอโร่ หนังยางวงเล็ก สีแดง 500 ก.',M,500,'กรัม');
+  I('ซิลค์ กระดาษเช็ดปาก 50 แผ่น X30',M,30,'ห่อ');
+  I('โค้ก กระป๋อง ออริจินัล',M,1,'แพ็ค');
+  I('สไปรท์ กระป๋อง 325 มล. X6',M,6,'กระป๋อง');
+  I('ชเวปส์ มะนาวโซดา ไม่มีน้ำตาล 330 มล. X6',M,6,'กระป๋อง');
+
+  const N='เมืองใหม่';
+  I('ผักชี',N,1000,'กรัม');
+  I('ต้นหอม',N,1000,'กรัม');
+  I('สลัดใบ',N,1000,'กรัม');
+  I('แตงกวา',N,1000,'กรัม');
+  I('ตะไคร้',N,1000,'กรัม');
+  I('คื่นฉ่าย',N,1000,'กรัม');
+  I('พริกชี้ฟ้า',N,1000,'กรัม');
+  I('มะนาว',N,1000,'กรัม');
+  I('กระเทียมปอก',N,1000,'กรัม');
+  I('ตั้งฉ่าย',N,1,'ถุง');
+  I('แผ่นเกี๊ยว 100 แผ่น',N,100,'แผ่น');
+  I('จิงจูฉ่าย',N,1000,'กรัม');
+  I('ไข่ไก่ (แผง 30 ฟอง)',N,30,'ฟอง');
+  I('เต้าหู้เหลือง',N,12,'แผ่น');
+  I('เลือดไก่ (ก้อนใหญ่)',N,15,'ชิ้น');
+  I('ไข่เยี่ยวม้า',N,1,'ฟอง');
+
+  const J='โจ๊ก JBK';
+  I('หมูปรุงรส (M-01)',J,500,'ก้อน');
+  I('ข้าวสำเร็จ (M-02)',J,25,'ถ้วยโจ๊ก');
+  I('ปาท่องโก๋ (M-03)',J,1,'กก.');
+  I('หัวน้ำซุปโจ๊ก (M-04)',J,25,'ถ้วยโจ๊ก');
+  I('น้ำซุปก๋วยจั๊บ 1 ถุง',J,50,'ถ้วยกจ');
+  I('จีบยักษ์บางกอก (M-72)',J,9,'ชุด (3 ลูก)');
+  I('น้ำจิ้มจีบยักษ์ (M-73)',J,1,'ขวด');
+  I('กล่องโฟม 25 กก (FB-01)',J,1,'ใบ');
+  I('ค่าขนส่ง',J,1,'ครั้ง');
+
+  const O='จ่ายตรง / อื่น ๆ';
+  I('ค่าเช่าที่',O,1,'เดือน');
+  I('ค่าแรงลูกจ้าง',O,1,'รอบ');
+  I('ค่าไฟ',O,1,'เดือน');
+  I('ค่าน้ำ',O,1,'เดือน');
+  I('ค่าแก๊ส ถังเล็ก',O,1,'ถัง');
+  I('ค่าแก๊ส ถังใหญ่',O,1,'ถัง');
+  I('ค่าเน็ต / โทรศัพท์',O,1,'เดือน');
+  I('เบ็ดเตล็ด',O,1,'ครั้ง');
+
+  /* ---------- เมนู: จากป้ายหน้าร้าน + แอป ---------- */
+  const menus=[];
+  const X=(cat,name,price,gprice)=>menus.push({id:uid(),cat:cat,name:name,price:price||0,gprice:gprice||0,pack:0,lines:[]});
+  X('โจ๊ก','โจ๊กเด็ก',35,0);
+  X('โจ๊ก','โจ๊กเปล่า',40,0);
+  X('โจ๊ก','โจ๊กหมู',50,60);
+  X('โจ๊ก','โจ๊กหมู + ไข่ลวก',55,65);
+  X('โจ๊ก','โจ๊กหมู + ตับ + ไข่ลวก',70,75);
+  X('โจ๊ก','โจ๊กหมู + ไข่เค็ม',0,75);
+  X('โจ๊ก','โจ๊กหมู + ไข่เยี่ยวม้า',0,75);
+  X('โจ๊ก','โจ๊กปลากะพง',85,99);
+  X('โจ๊ก','โจ๊กกุ้ง',85,90);
+  X('โจ๊ก','โจ๊กรวมเครื่องใน',75,79);
+  X('โจ๊ก','โจ๊กรวมทะเล',110,129);
+
+  X('ก๋วยจั๊บ','ก๋วยจั๊บหมูตุ๋น',65,75);
+  X('ก๋วยจั๊บ','ก๋วยจั๊บหมูกรอบ',75,89);
+  X('ก๋วยจั๊บ','ก๋วยจั๊บปลา',85,99);
+  X('ก๋วยจั๊บ','ก๋วยจั๊บกุ้ง',85,89);
+  X('ก๋วยจั๊บ','ก๋วยจั๊บรวมเครื่องใน',75,79);
+  X('ก๋วยจั๊บ','ก๋วยจั๊บรวมทะเล',119,129);
+
+  X('ข้าวต้ม','ข้าวต้มหมูสับ',65,70);
+  X('ข้าวต้ม','ข้าวต้มหมูเด้ง',65,70);
+  X('ข้าวต้ม','ข้าวต้มกุ้ง',75,89);
+  X('ข้าวต้ม','ข้าวต้มปลากะพง',85,99);
+  X('ข้าวต้ม','ข้าวต้มรวมเครื่องใน',85,79);
+  X('ข้าวต้ม','ข้าวต้มรวมทะเล',75,129);
+  X('ข้าวต้ม','ข้าวต้มแห้งหมูกรอบ + ไข่ออนเซ็น',75,89);
+  X('ข้าวต้ม','ข้าวต้มแห้งปลากะพง + ไข่ออนเซ็น',95,0);
+  X('ข้าวต้ม','ข้าวต้มแห้งเครื่องใน + ไข่ออนเซ็น',75,0);
+
+  X('ข้าว','ข้าวหมูตุ๋น',65,89);
+  X('ข้าว','ข้าวหมูกรอบ',75,89);
+  X('ข้าว','ข้าวสวย',10,0);
+
+  X('ต้มเลือดหมู','ต้มเลือดหมู',60,0);
+  X('ต้มเลือดหมู','เกาเหลาเลือดหมูจิงจูฉ่าย',0,79);
+  X('ต้มเลือดหมู','ต้มเลือดหมูจิงจูฉ่าย + ข้าวสวย',0,89);
+
+  X('ไข่กระทะ','ไข่กระทะ',50,59);
+  X('ไข่กระทะ','ไข่กระทะราดข้าว',0,69);
+
+  X('ของทานเล่น','ขนมจีบ',45,49);
+  X('ของทานเล่น','เกี๊ยวหมูทอด',45,49);
+  X('ของทานเล่น','ขนมจีบน้ำ',0,55);
+  X('ของทานเล่น','ปลากะพงลวกจิ้ม',95,0);
+
+  X('ขนมหวาน','พุดดิ้งมะพร้าวอ่อน',0,55);
+
+  X('โปรโมชั่น','ชุดอิ่มคุ้ม (ต้มเลือดหมู + เกี๊ยวทอด + ข้าวสวย)',99,0);
+  X('โปรโมชั่น','ก๋วยจั๊บหมูกรอบ + น้ำสมุนไพร',89,0);
+  X('โปรโมชั่น','โจ๊กหมูไข่ + พุดดิ้งมะพร้าวอ่อน',89,0);
+  X('โปรโมชั่น','ขนมจีบ + เกี๊ยวหมูทอด',79,0);
+
+  X('เพิ่มเติม / ท็อปปิ้ง','ไข่เค็ม',15,15);
+  X('เพิ่มเติม / ท็อปปิ้ง','ไข่เยี่ยวม้า',15,15);
+  X('เพิ่มเติม / ท็อปปิ้ง','ไข่ลวก',10,10);
+  X('เพิ่มเติม / ท็อปปิ้ง','หมูตุ๋น',20,20);
+  X('เพิ่มเติม / ท็อปปิ้ง','หมูเด้ง',15,15);
+  X('เพิ่มเติม / ท็อปปิ้ง','หมูกรอบ',25,25);
+  X('เพิ่มเติม / ท็อปปิ้ง','พิเศษเพิ่ม',15,0);
+
+
+
+  /* ---------- ราคาอ้างอิงต่อ 1 หน่วยซื้อ จากบิลจริง ---------- */
+  const PR={
+   'ปลากะพงขาว 1-3 กก./ตัว':123,'หัวไหล่หมู (ทำหมูตุ๋น/หมูกรอบ)':120,
+   'กุ้งขาว 21-25 ตัว/กก.':255,'กุ้งขาว 31-40 ตัว/กก.':245,
+   'กระเพาะหมูลวก':123,'ตับหมู':85,'ไส้หมู':140,
+   'FZ หมูบดมัน 20% แพ็ค 1 กก.':109,'FZ หมูบดมัน 10% เอชอยซ์ แพ็ค 1 กก.':115,
+   'กุนเชียงหมู 6 ผูกเชือก พรวิภา 500 ก.':100,'ไข่เค็มต้ม 20 ฟอง':155,
+   'เส้นก๋วยจั๊บ ตรามหาชัย 1 กก.':39,'เส้นหมี่ไวไวอบแห้ง 180 ก. X12':147,
+   'แป้งมันสำปะหลัง ตราใบหยก 1 กก.':36,'น้ำก๋วยเตี๋ยวเข้มข้นฟ้าไทย น้ำใส 350ก. X6':150,
+   'น้ำมันปาล์มถุงเติม ไข่เฮง 1 ล. X12 (ลัง)':585,'หอมเจียว ซุปเปอร์เซฟ 500 ก.':85,
+   'ผงชูรส อากาเนะ 1 กก.':92,'ผงปรุงรส รสดี รสไก่ 800 ก.':97,
+   'ชุดต้มตุ๋น แผง ศิริเรือง 30ก. 10 ซอง':122,'เก๋ากี้แดง ปราชญา 500 ก.':220,
+   'เนยแท้เค็ม อลาวรี่ 200 ก.':115,'พริกน้ำส้ม เอ ชอยซ์ 7ก. X50 ซอง':27,
+   'พริกป่น & น้ำตาล ไร่ทิพย์':32,'ชามกลม EX45 (ถ้วยก๋วยเตี๋ยว) 1X50':99,
+   'กล่อง PP ใส + ฝา 750CC 2 ช่อง':99,'กล่องอาหาร ซุปเปอร์เซฟ 500 มล. 1X25':89,
+   'ช้อน+ส้อมดำ แพ็คคู่ ยาว 6 นิ้ว 1X50':109,'ตะเกียบไม้ไผ่ ซุปเปอร์เซฟ 20 ซม. 500 คู่':119,
+   'ถุงหูหิ้วหนา HDPE 8X16 นิ้ว 1 กก.':145,'ถุงหูหิ้วหนา HDPE 6X14 นิ้ว 1 กก.':145,
+   'ถุงซิปใส่ซอส SUNZIP 5X7 ซม. 200 ใบ':49,'กระดาษเช็ดปากป๊อปอัพ ซิลค์ 50 แผ่น 1X30':116,
+   'น้ำยาล้างจาน โปรเซฟ 3600 มล.':82,'วิซ ถูพื้น ทรีดี ม่วง 5200 มล.':149,
+   'แอทแทค อีซี่ แมชชีน เลิฟลี่จอย 600 ก.':40,'ถุงขยะดำหนาพิเศษ ฮีโร่ 30X40 นิ้ว 1 กก.':62,
+   'ถุงมือยางซาโตรี่ มีแป้ง ไซส์ M 1X100':133,
+   'หมูบดแช่แข็ง เซพแพ็ค 1 กก.':109,'เอโร่ หมูบดผสมมัน 20% แช่แข็ง 1 กก.':115,
+   'กระเพาะหมูลวก 1 กก.':125,'ซีพี เลือดหมูพาสเจอร์ไรซ์ 400 ก.':22,
+   'มหาชัย เส้นก๋วยจั๊บ 1 กก.':39,'ออร์คิด บัตเตอร์เบลนด์ เนยจืด 200 ก.':87,
+   'เอโร่ น้ำมันงา 650 มล.':135,'แม่ประนอม น้ำจิ้มไก่ 980 ก. X3':184,
+   'รวมรส น้ำส้มพริกดองตำ 7 มล. X50':32,'เอโร่ พริกน้ำส้ม 7 ก. X50':29,
+   'เอโร่ พริกขี้หนูสวนป่นและน้ำตาลทราย 50 ชุด':30,
+   'เซพแพ็ค กล่องอาหารพร้อมฝา PP ใส 520 มล.':85,'เซพแพ็ค กล่องอาหารฝาพับ PP ใส 500 มล.':69,
+   'เซพแพ็ค ชามกลมพร้อมฝา PP สีดำ 900 มล.':105,'เอโร่ ชามกลมซากุระ PP พร้อมฝา X25':139,
+   'เอโร่ ช้อนสั้น ห่อพลาสติก สีขาว 80 คัน':89,'เอโร่ ส้อมจิ้มผลไม้ PS 3 นิ้ว 500 ชิ้น':175,
+   'เอโร่ หลอดกาแฟสั้น 215 ชิ้น X10':85,'เอโร่ ถุงพลาสติก ร้อน-เย็น HD 6X9 นิ้ว 1 กก.':169,
+   'เอโร่ ถุงร้อน 3X5 นิ้ว 1 กก.':95,'เอโร่ ถุงร้อน 5X8 นิ้ว 1 กก.':95,
+   'เอโร่ หนังยางวงเล็ก สีแดง 500 ก.':85,'ซิลค์ กระดาษเช็ดปาก 50 แผ่น X30':116,
+   'โค้ก กระป๋อง ออริจินัล':80,'สไปรท์ กระป๋อง 325 มล. X6':80,
+   'ชเวปส์ มะนาวโซดา ไม่มีน้ำตาล 330 มล. X6':83,
+   'เต้าหู้เหลือง':10,'เลือดไก่ (ก้อนใหญ่)':10,'ไข่ไก่ (แผง 30 ฟอง)':126,
+   'หมูปรุงรส (M-01)':449,'ข้าวสำเร็จ (M-02)':52,'ปาท่องโก๋ (M-03)':113,
+   'หัวน้ำซุปโจ๊ก (M-04)':116,'น้ำซุปก๋วยจั๊บ 1 ถุง':135,
+   'จีบยักษ์บางกอก (M-72)':180,'น้ำจิ้มจีบยักษ์ (M-73)':32,
+   'กล่องโฟม 25 กก (FB-01)':100,'ค่าขนส่ง':290,
+   'ค่าแก๊ส ถังเล็ก':475,'ค่าแก๊ส ถังใหญ่':1600,
+   'ข้าวสาร (กระสอบ 45 โล)':1700,'แผ่นเกี๊ยว 100 แผ่น':35
+  };
+  items.forEach(function(i){ if(PR[i.name]!==undefined) i.price=PR[i.name]; });
+
+  /* ---------- สูตรต่อ 1 จาน จากที่เจ้าของร้านให้มา ---------- */
+  const gi=function(frag){const it=items.filter(x=>x.name.indexOf(frag)>-1)[0];return it?it.id:null;};
+  const R=function(name,pairs){
+    const m=menus.filter(x=>x.name===name)[0]; if(!m)return;
+    m.lines=pairs.map(function(p){const id=gi(p[0]);return id?{ing:id,qty:p[1]}:null;}).filter(Boolean);
+  };
+  const JB=[['ข้าวสำเร็จ',1],['หัวน้ำซุปโจ๊ก',1]];            /* ฐานโจ๊ก 1 ถ้วย */
+  const KB=[['น้ำซุปก๋วยจั๊บ',1],['เส้นก๋วยจั๊บ ตรามหาชัย',100],
+            ['เต้าหู้เหลือง',2],['เลือดไก่',2],['ไข่ไก่',0.5]];  /* ฐานก๋วยจั๊บ 1 ถ้วย */
+
+  R('โจ๊กเปล่า',JB);
+  R('โจ๊กเด็ก',JB);
+  R('โจ๊กหมู',JB.concat([['หมูปรุงรส',5]]));
+  R('โจ๊กหมู + ไข่ลวก',JB.concat([['หมูปรุงรส',5],['ไข่ไก่',1]]));
+  R('โจ๊กหมู + ตับ + ไข่ลวก',JB.concat([['หมูปรุงรส',5],['ตับหมู',2],['ไข่ไก่',1]]));
+  R('โจ๊กหมู + ไข่เค็ม',JB.concat([['หมูปรุงรส',5],['ไข่เค็มต้ม',1]]));
+  R('โจ๊กหมู + ไข่เยี่ยวม้า',JB.concat([['หมูปรุงรส',5],['ไข่เยี่ยวม้า',1]]));
+  R('โจ๊กรวมเครื่องใน',JB.concat([['หมูปรุงรส',3],['ไส้หมู',3],['ตับหมู',3],['กระเพาะหมูลวก',3]]));
+  R('โจ๊กปลากะพง',JB.concat([['ปลากะพงขาว',3]]));
+  R('โจ๊กกุ้ง',JB.concat([['กุ้งขาว 21-25',2]]));
+  R('โจ๊กรวมทะเล',JB.concat([['กุ้งขาว 21-25',2],['ปลากะพงขาว',3],['หัวไหล่หมู',3],['ไข่ไก่',1]]));
+
+  R('ก๋วยจั๊บหมูตุ๋น',KB.concat([['หัวไหล่หมู',5]]));
+  R('ก๋วยจั๊บหมูกรอบ',KB.concat([['หัวไหล่หมู',5]]));
+  R('ก๋วยจั๊บปลา',KB.concat([['ปลากะพงขาว',3]]));
+  R('ก๋วยจั๊บกุ้ง',KB.concat([['กุ้งขาว 21-25',2]]));
+  R('ก๋วยจั๊บรวมเครื่องใน',KB.concat([['หมูปรุงรส',2],['ไส้หมู',2],['ตับหมู',2],['กระเพาะหมูลวก',2]]));
+  R('ก๋วยจั๊บรวมทะเล',KB.concat([['กุ้งขาว 21-25',2],['ปลากะพงขาว',3],['หัวไหล่หมู',6]]));
+
+  R('ข้าวต้มแห้งเครื่องใน + ไข่ออนเซ็น',[['ข้าวสาร (กระสอบ',120],['หมูปรุงรส',3],['ไส้หมู',3],['ตับหมู',3],['กระเพาะหมูลวก',3],['ไข่ไก่',1]]);
+  R('ข้าวต้มแห้งหมูกรอบ + ไข่ออนเซ็น',[['ข้าวสาร (กระสอบ',120],['หัวไหล่หมู',3],['ไข่ไก่',1]]);
+  R('ข้าวต้มแห้งปลากะพง + ไข่ออนเซ็น',[['ข้าวสาร (กระสอบ',120],['ปลากะพงขาว',3],['ไข่ไก่',1]]);
+
+  /* ฐานน้ำซุปข้าวต้ม/ต้มเลือด: ฟ้าไทย 1 ขวด + หัวน้ำซุปโจ๊กครึ่งถุง = 50 ถ้วย */
+  const SB=[['น้ำก๋วยเตี๋ยวเข้มข้นฟ้าไทย',0.02],['หัวน้ำซุปโจ๊ก',0.25]];
+  const RICE=[['ข้าวสาร (กระสอบ',120]];              /* ข้าวสวย 1 จาน = ข้าวสาร 120 กรัม */
+  const OF=[['ไส้หมู',2],['กระเพาะหมูลวก',2],['ตับหมู',2]];
+
+  R('ต้มเลือดหมู',SB.concat([['ซีพี เลือดหมู',3],['หมูปรุงรส',3]],OF,[['จิงจูฉ่าย',20],['สลัดใบ',30]]));
+  R('เกาเหลาเลือดหมูจิงจูฉ่าย',SB.concat([['ซีพี เลือดหมู',3],['หมูปรุงรส',3]],OF,[['จิงจูฉ่าย',20],['สลัดใบ',30]]));
+  R('ต้มเลือดหมูจิงจูฉ่าย + ข้าวสวย',SB.concat([['ซีพี เลือดหมู',3],['หมูปรุงรส',3]],OF,[['จิงจูฉ่าย',20],['สลัดใบ',30]],RICE));
+
+  R('ข้าวต้มหมูสับ',SB.concat(RICE,[['หมูปรุงรส',5]]));
+  R('ข้าวต้มหมูเด้ง',SB.concat(RICE,[['หมูปรุงรส',5]]));
+  R('ข้าวต้มกุ้ง',SB.concat(RICE,[['กุ้งขาว 21-25',2]]));
+  R('ข้าวต้มปลากะพง',SB.concat(RICE,[['ปลากะพงขาว',3]]));
+  R('ข้าวต้มรวมเครื่องใน',SB.concat(RICE,[['หมูปรุงรส',3],['ไส้หมู',3],['ตับหมู',3],['กระเพาะหมูลวก',3]]));
+  R('ข้าวต้มรวมทะเล',SB.concat(RICE,[['กุ้งขาว 21-25',2],['ปลากะพงขาว',3],['หัวไหล่หมู',3]]));
+
+  R('ข้าวสวย',RICE);
+  R('ขนมจีบ',[['จีบยักษ์บางกอก',1]]);
+  R('เกี๊ยวหมูทอด',[['แผ่นเกี๊ยว',6],['หมูบดแช่แข็ง',50]]);
+  R('ข้าวหมูตุ๋น',RICE.concat([['หัวไหล่หมู',7]]));
+  R('ข้าวหมูกรอบ',RICE.concat([['หัวไหล่หมู',7]]));
+
+  return {groups:GROUPS.slice(),pays:PAYS.slice(),mcats:MCATS.slice(),
+    items:items,menus:menus,trips:[],
+    budgets:Object.assign({},SEED_BUDGET),
+    cfg:{gp:30,targetFC:33,labor:2.15,days:26,profitTarget:30000},
+    round:roundKeyOf(iso(new Date())),openTrip:null,openMenu:null,hist:null};
+}
+let S=seed();
+
+const $=s=>document.querySelector(s);
+const fmt=(n,d)=>(isFinite(n)?n:0).toLocaleString('th-TH',{minimumFractionDigits:d===undefined?2:d,maximumFractionDigits:d===undefined?2:d});
+const baht=n=>fmt(n,2);
+const int=n=>Math.round(isFinite(n)?n:0).toLocaleString('th-TH');
+const esc=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const item=id=>S.items.filter(x=>x.id===id)[0];
+const trip=id=>S.trips.filter(x=>x.id===id)[0];
+const menu=id=>S.menus.filter(x=>x.id===id)[0];
+const roundTrips=()=>S.trips.filter(t=>inRound(t.date,S.round)).sort((a,b)=>a.date<b.date?1:-1);
+const lineTotal=l=>(+l.price||0)*(+l.units||0);
+const tripTotal=t=>t.lines.reduce((a,l)=>a+lineTotal(l),0);
+
+function latestPrice(id){
+  let best=null;
+  S.trips.forEach(t=>t.lines.forEach(l=>{
+    if(l.ing===id&&(+l.price||0)>0){ if(!best||t.date>best.date) best={date:t.date,price:+l.price}; }
+  }));
+  if(best) return best.price;
+  const it=item(id);
+  return it?+it.price||0:0;
+}
+const unitCost=id=>{const i=item(id);return i&&i.qty>0? latestPrice(id)/i.qty : 0;};
+function menuCost(m){
+  let food=0;
+  m.lines.forEach(l=>{food+=unitCost(l.ing)*(+l.qty||0);});
+  const pack=+m.pack||0,labor=+S.cfg.labor||0;
+  const total=food+pack+labor;
+  const price=+m.price||0,gprice=+m.gprice||0,gp=(+S.cfg.gp||0)/100;
+  return {food:food,pack:pack,labor:labor,total:total,price:price,gprice:gprice,
+    hasRecipe:m.lines.length>0&&food>0,
+    profitShop:price>0?price-total:0,
+    netApp:gprice>0?gprice*(1-gp)-total:0,
+    fcShop:price>0?food/price*100:0,
+    fcApp:gprice>0?food/gprice*100:0};
+}
+const costedMenus=()=>S.menus.map(m=>({m:m,c:menuCost(m)})).filter(x=>x.c.hasRecipe&&x.c.price>0);
+function spentByGroup(){
+  const o={}; S.groups.forEach(g=>{o[g]=0;});
+  roundTrips().forEach(t=>t.lines.forEach(l=>{
+    const i=item(l.ing); if(!i)return; o[i.group]=(o[i.group]||0)+lineTotal(l);
+  }));
+  return o;
+}
+const optList=(arr,sel)=>arr.map(s=>'<option'+(s===sel?' selected':'')+'>'+esc(s)+'</option>').join('');
+
+function renderRound(){
+  $('#roundLbl').textContent='รอบ '+roundLabel(S.round);
+  const ts=roundTrips(),tot=ts.reduce((a,t)=>a+tripTotal(t),0);
+  $('#roundSub').textContent=ts.length? ts.length+' บิล · รวม '+int(tot)+' บาท':'ยังไม่มีบิลในรอบนี้';
+}
+
+/* ===== ซื้อของ ===== */
+function renderTrips(){
+  const ts=roundTrips();
+  $('#tripEmpty').hidden=ts.length>0;
+  $('#tripList').innerHTML=ts.map(function(t){
+    const open=S.openTrip===t.id;
+    const picked={}; t.lines.forEach(l=>{picked[l.ing]=l;});
+    const all=t.allGroups===true;
+    const q=(t.q||'').trim();
+    let pool=S.items.filter(i=>all||i.group===t.group||picked[i.id]);
+    if(q) pool=pool.filter(i=>i.name.indexOf(q)>-1||picked[i.id]);
+    return '<details class="acc" data-e="tdet" data-id="'+t.id+'"'+(open?' open':'')+'>'+
+      '<summary><span class="acc-t">'+esc(t.group)+'<em>'+thDate(t.date)+'</em></span>'+
+      '<span style="display:flex;align-items:center;gap:10px">'+
+      '<span class="tag'+(/บัตร/.test(t.pay)?' cardpay':'')+'">'+esc(t.pay)+'</span>'+
+      '<span class="acc-sum">'+baht(tripTotal(t))+'</span></span></summary>'+
+      '<div class="acc-body">'+
+        '<div class="grid g4" style="margin-bottom:14px">'+
+          '<div><label>วันที่</label><input data-e="td" data-id="'+t.id+'" type="date" value="'+t.date+'"></div>'+
+          '<div><label>กลุ่ม</label><select data-e="tg" data-id="'+t.id+'">'+optList(S.groups,t.group)+'</select></div>'+
+          '<div><label>จ่ายด้วย</label><select data-e="tp" data-id="'+t.id+'">'+optList(S.pays,t.pay)+'</select></div>'+
+          '<div style="display:flex;align-items:end;justify-content:flex-end">'+
+            '<button class="mini del" data-e="tdel" data-id="'+t.id+'">ลบบิลนี้</button></div>'+
+        '</div>'+
+        '<div class="searchrow">'+
+          '<input data-e="tq" data-id="'+t.id+'" value="'+esc(t.q||'')+'" placeholder="ค้นหาของในกลุ่มนี้ เช่น หมู, ถุง, ผัก">'+
+          '<label class="chk"><input type="checkbox" data-e="tall" data-id="'+t.id+'"'+(all?' checked':'')+'> ดูของทุกกลุ่ม</label>'+
+        '</div>'+
+        '<div class="ihead"><span></span><span>รายการ</span><span>ราคา/หน่วย</span><span>จำนวน</span><span>รวม</span></div>'+
+        (pool.length?pool.map(function(i){
+          const l=picked[i.id],lp=latestPrice(i.id);
+          return '<div class="item'+(l?' on':' off')+'">'+
+            '<input type="checkbox" data-e="pick" data-id="'+t.id+'" data-ing="'+i.id+'"'+(l?' checked':'')+' aria-label="'+esc(i.name)+'">'+
+            '<span class="nm">'+esc(i.name)+'<i>'+fmt(i.qty,0)+' '+esc(i.unit)+' ต่อหน่วย'+(all&&i.group!==t.group?' · '+esc(i.group):'')+(lp>0?' · ล่าสุด '+baht(lp):'')+'</i></span>'+
+            '<input type="number" step="0.01" data-e="pprice" data-id="'+t.id+'" data-ing="'+i.id+'" value="'+(l?l.price:'')+'" placeholder="'+(lp>0?fmt(lp,0):'฿')+'"'+(l?'':' disabled')+' aria-label="ราคาต่อหน่วย '+esc(i.name)+'">'+
+            '<input type="number" step="0.001" data-e="punits" data-id="'+t.id+'" data-ing="'+i.id+'" value="'+(l?l.units:'')+'" placeholder="1"'+(l?'':' disabled')+' aria-label="จำนวน '+esc(i.name)+'">'+
+            '<span class="lt">'+(l?baht(lineTotal(l)):'–')+'</span>'+
+          '</div>';}).join(''):'<div class="empty" style="margin-top:10px">ไม่พบของที่ค้นหา ลองพิมพ์คำสั้นลง หรือติ๊กดูของทุกกลุ่ม</div>')+
+        '<div style="border-top:1px solid var(--line);padding-top:11px;margin-top:11px;display:flex;justify-content:space-between;align-items:center">'+
+          '<span class="eyebrow" style="margin:0">รวมบิลนี้ ('+t.lines.length+' รายการ)</span>'+
+          '<span class="acc-sum">'+baht(tripTotal(t))+' บาท</span></div>'+
+      '</div></details>';
+  }).join('');
+  renderGrpSummary();
+}
+
+function renderGrpSummary(){
+  const ts=roundTrips(),byG=spentByGroup(),byPay={};
+  ts.forEach(t=>{byPay[t.pay]=(byPay[t.pay]||0)+tripTotal(t);});
+  const tot=S.groups.reduce((a,g)=>a+(byG[g]||0),0);
+  $('#grpSummary').innerHTML='<h3>สรุปการซื้อรอบนี้</h3>'+(tot===0?'<div class="empty">ยังไม่มียอด</div>':
+    '<div class="scroller"><table class="tbl"><thead><tr><th>กลุ่ม</th><th class="num">ยอดรวม</th><th class="num">สัดส่วน</th></tr></thead><tbody>'+
+    S.groups.filter(g=>byG[g]>0).sort((a,b)=>byG[b]-byG[a]).map(g=>
+      '<tr><td>'+esc(g)+'</td><td class="num">'+baht(byG[g])+'</td><td class="num">'+fmt(byG[g]/tot*100,0)+'%</td></tr>').join('')+
+    '<tr><td><b>รวมทั้งหมด</b></td><td class="num"><b>'+baht(tot)+'</b></td><td class="num">100%</td></tr>'+
+    Object.keys(byPay).sort((a,b)=>byPay[b]-byPay[a]).map(k=>
+      '<tr><td style="'+(/บัตร/.test(k)?'color:var(--cardblue)':'color:var(--ink-3)')+'">จ่ายด้วย '+esc(k)+'</td><td class="num">'+baht(byPay[k])+'</td><td></td></tr>').join('')+
+    '</tbody></table></div>');
+}
+
+/* ===== ลิสต์ของ ===== */
+function renderItems(){
+  $('#listByGroup').innerHTML=S.groups.map(function(g){
+    const list=S.items.filter(i=>i.group===g);
+    return '<div class="card"><h3><span>'+esc(g)+'</span>'+
+      '<span class="eyebrow" style="margin:0">'+list.length+' รายการ'+
+      '<button class="mini del" data-e="gdel" data-grp="'+esc(g)+'" style="margin-left:8px">ลบกลุ่ม</button></span></h3>'+
+      (list.length?'<div class="scroller"><table class="tbl">'+
+      '<thead><tr><th>ชื่อของ</th><th>ย้ายไปกลุ่ม</th><th class="num">ปริมาณ</th><th>หน่วย</th><th class="num">ราคาอ้างอิง</th><th class="num">ราคาล่าสุด</th><th class="num">ต้นทุน/หน่วยย่อย</th><th></th></tr></thead><tbody>'+
+      list.map(i=>'<tr>'+
+        '<td><input data-e="in" data-id="'+i.id+'" value="'+esc(i.name)+'" style="min-width:200px"></td>'+
+        '<td><select data-e="ig" data-id="'+i.id+'" style="min-width:130px">'+optList(S.groups,i.group)+'</select></td>'+
+        '<td><input data-e="iq" data-id="'+i.id+'" type="number" step="0.01" value="'+i.qty+'" style="min-width:80px"></td>'+
+        '<td><input data-e="iu" data-id="'+i.id+'" value="'+esc(i.unit)+'" style="min-width:75px"></td>'+
+        '<td><input data-e="ip" data-id="'+i.id+'" type="number" step="0.01" value="'+(i.price||'')+'" style="min-width:85px" placeholder="–"></td>'+'<td class="num">'+(latestPrice(i.id)>0?baht(latestPrice(i.id)):'–')+'</td>'+
+        '<td class="num">'+(unitCost(i.id)>0?fmt(unitCost(i.id),4):'–')+'</td>'+
+        '<td><div class="row-actions"><button class="mini del" data-e="idel" data-id="'+i.id+'">ลบ</button></div></td>'+
+      '</tr>').join('')+'</tbody></table></div>':'<div class="empty">ยังไม่มีของในกลุ่มนี้</div>')+
+      '</div>';
+  }).join('');
+}
+
+/* ===== เมนู & ต้นทุน ===== */
+function fcPill(fc,has){
+  if(!has) return '<span class="pill none">ยังไม่มีสูตร</span>';
+  const t=+S.cfg.targetFC||33;
+  const cls=fc<=t?'ok':(fc<=t+7?'warn':'bad');
+  return '<span class="pill '+cls+'">'+fmt(fc,1)+'%</span>';
+}
+function renderMenus(){
+  const done=S.menus.filter(m=>menuCost(m).hasRecipe).length;
+  $('#recipeProgress').textContent='ใส่สูตรแล้ว '+done+' จาก '+S.menus.length+' เมนู · ต้นทุนกับกำไรจะขึ้นเมื่อใส่สูตรและมีราคาของจากบิลแล้ว';
+  const opts=S.items.map(i=>'<option value="'+i.id+'">'+esc(i.name)+' — '+esc(i.group)+'</option>').join('');
+  $('#menuList').innerHTML=S.mcats.map(function(cat){
+    const list=S.menus.filter(m=>m.cat===cat);
+    if(!list.length) return '';
+    const dn=list.filter(m=>menuCost(m).hasRecipe).length;
+    const openCat=list.some(m=>m.id===S.openMenu);
+    let body='<div class="scroller"><table class="tbl"><thead><tr>'+
+      '<th>เมนู</th><th class="num">หน้าร้าน</th><th class="num">แอป</th><th class="num">บรรจุภัณฑ์</th>'+
+      '<th class="num">ต้นทุน/จาน</th><th class="num">กำไรร้าน</th><th class="num">กำไรแอป</th><th>Food cost</th><th></th>'+
+      '</tr></thead><tbody>'+
+      list.map(function(m){
+        const c=menuCost(m);
+        return '<tr>'+
+          '<td><input data-e="mn" data-id="'+m.id+'" value="'+esc(m.name)+'" style="min-width:210px"></td>'+
+          '<td><input class="mprice" data-e="mp" data-id="'+m.id+'" type="number" step="1" value="'+(m.price||'')+'" placeholder="–"></td>'+
+          '<td><input class="mprice" data-e="mg" data-id="'+m.id+'" type="number" step="1" value="'+(m.gprice||'')+'" placeholder="–"></td>'+
+          '<td><input class="mprice" data-e="mk" data-id="'+m.id+'" type="number" step="0.25" value="'+(m.pack||'')+'" placeholder="0"></td>'+
+          '<td class="num">'+(c.hasRecipe?baht(c.total):'–')+'</td>'+
+          '<td class="num" style="color:'+(c.profitShop>=0?'var(--onion)':'var(--chili)')+'">'+(c.hasRecipe&&c.price>0?baht(c.profitShop):'–')+'</td>'+
+          '<td class="num" style="color:'+(c.netApp>=0?'var(--onion)':'var(--chili)')+'">'+(c.hasRecipe&&c.gprice>0?baht(c.netApp):'–')+'</td>'+
+          '<td>'+fcPill(c.fcShop,c.hasRecipe&&c.price>0)+'</td>'+
+          '<td><div class="row-actions">'+
+            '<button class="mini'+(S.openMenu===m.id?' act':'')+'" data-e="mrec" data-id="'+m.id+'">สูตร'+(m.lines.length?' ('+m.lines.length+')':'')+'</button>'+
+            '<button class="mini del" data-e="mdel" data-id="'+m.id+'">ลบ</button></div></td>'+
+        '</tr>';}).join('')+'</tbody></table></div>';
+    if(openCat){
+      const m=menu(S.openMenu),c=menuCost(m);
+      body+='<div class="recipe">'+
+        '<h3 style="margin-bottom:10px"><span>สูตร: '+esc(m.name)+'</span>'+
+          '<span><select data-e="mc" data-id="'+m.id+'" style="width:auto;min-width:150px">'+optList(S.mcats,m.cat)+'</select></span></h3>'+
+        '<div class="scroller"><table class="tbl"><thead><tr><th>ของที่ใช้</th><th class="num" style="width:100px">ปริมาณ</th><th>หน่วย</th><th class="num">ต้นทุน</th><th></th></tr></thead><tbody>'+
+        (m.lines.length?m.lines.map(function(l,ix){const i=item(l.ing);return '<tr>'+
+          '<td><select data-e="li" data-id="'+m.id+'" data-ix="'+ix+'" style="min-width:230px">'+opts.replace('value="'+l.ing+'"','value="'+l.ing+'" selected')+'</select></td>'+
+          '<td><input data-e="lq" data-id="'+m.id+'" data-ix="'+ix+'" type="number" step="0.1" value="'+l.qty+'"></td>'+
+          '<td style="color:var(--ink-3);font-size:13px">'+(i?esc(i.unit):'–')+'</td>'+
+          '<td class="num">'+(unitCost(l.ing)>0?baht(unitCost(l.ing)*(+l.qty||0)):'ยังไม่มีราคา')+'</td>'+
+          '<td><div class="row-actions"><button class="mini del" data-e="ldel" data-id="'+m.id+'" data-ix="'+ix+'">ลบ</button></div></td></tr>';}).join('')
+          :'<tr><td colspan="5" style="color:var(--ink-3);font-size:13px;padding:10px 6px">ยังไม่มีของในสูตร กด "เพิ่มของในสูตร" ด้านล่าง</td></tr>')+
+        '</tbody></table></div>'+
+        '<div style="margin-top:10px;display:flex;gap:8px;flex-wrap:wrap">'+
+          '<button class="mini" data-e="ladd" data-id="'+m.id+'">+ เพิ่มของในสูตร</button>'+
+          '<button class="mini" data-e="mclose">ปิดสูตร</button></div>'+
+        '<div class="grid g4" style="margin-top:14px;border-top:1px solid var(--line);padding-top:12px">'+
+          '<div><span class="eyebrow" style="display:block">ต้นทุนของ</span><b class="num" style="font-size:17px">'+baht(c.food)+'</b></div>'+
+          '<div><span class="eyebrow" style="display:block">+ บรรจุภัณฑ์ + ค่าแรง</span><b class="num" style="font-size:17px">'+baht(c.pack+c.labor)+'</b></div>'+
+          '<div><span class="eyebrow" style="display:block">ต้นทุนรวม/จาน</span><b class="num" style="font-size:17px">'+baht(c.total)+'</b></div>'+
+          '<div><span class="eyebrow" style="display:block">Food cost หน้าร้าน / แอป</span><b class="num" style="font-size:17px">'+
+            (c.price>0?fmt(c.fcShop,1)+'%':'–')+' / '+(c.gprice>0?fmt(c.fcApp,1)+'%':'–')+'</b></div>'+
+        '</div>'+
+        (c.hasRecipe&&c.gprice>0&&c.netApp<0?'<p class="hint" style="color:var(--chili)">ขายผ่านแอปราคานี้ขาดทุน '+baht(-c.netApp)+' บาท/จาน ควรตั้งราคาในแอปอย่างน้อย '+baht(c.total/(1-(+S.cfg.gp||0)/100))+' บาท</p>':'')+
+      '</div>';
+    }
+    return '<details class="acc" data-e="mcatdet" data-cat="'+esc(cat)+'"'+(openCat?' open':'')+'>'+
+      '<summary><span class="acc-t">'+esc(cat)+'<em>'+list.length+' เมนู</em></span>'+
+      '<span class="tag">ใส่สูตรแล้ว '+dn+'/'+list.length+'</span></summary>'+
+      '<div class="acc-body">'+body+'</div></details>';
+  }).join('');
+}
+
+/* ===== งบ ===== */
+function renderBudget(){
+  const sp=spentByGroup();
+  $('#budList').innerHTML=S.groups.map(function(g){
+    const b=+S.budgets[g]||0,s=sp[g]||0,pct=b>0?s/b*100:0,left=b-s;
+    const k=pct>100?'b':(pct>80?'w':'');
+    return '<div class="card" style="padding:13px 15px">'+
+      '<div class="grid g4" style="align-items:end">'+
+        '<div><label>กลุ่ม</label><div style="font-family:\'Bai Jamjuree\',sans-serif;font-weight:600;font-size:15px;padding:6px 0">'+esc(g)+'</div></div>'+
+        '<div><label>งบ / รอบ</label><input data-e="bset" data-grp="'+esc(g)+'" type="number" step="100" value="'+b+'"></div>'+
+        '<div><label>ใช้ไปแล้ว (จากบิล)</label><div class="num" style="font-size:16px;padding:7px 0">'+baht(s)+'</div></div>'+
+        '<div><label>เหลือ</label><div class="num" style="font-size:16px;padding:7px 0;color:'+(left<0?'var(--chili)':'var(--onion)')+'">'+baht(left)+'</div></div>'+
+      '</div>'+
+      '<div class="bar"><i class="'+k+'" style="width:'+Math.min(pct,100)+'%"></i></div>'+
+      '<div class="hint">ใช้ไป '+fmt(pct,0)+'% ของงบ'+(pct>100?' · เกินงบ '+baht(-left)+' บาท':'')+'</div></div>';
+  }).join('');
+  const B=S.groups.reduce((a,g)=>a+(+S.budgets[g]||0),0);
+  const Sp=S.groups.reduce((a,g)=>a+(sp[g]||0),0);
+  const pct=B>0?Sp/B*100:0;
+  $('#budTotal').innerHTML='<h3>รวมทุกกลุ่ม</h3><div class="grid g3">'+
+    '<div><span class="eyebrow" style="display:block">งบรวม / รอบ</span><b class="num" style="font-size:19px">'+int(B)+'</b></div>'+
+    '<div><span class="eyebrow" style="display:block">ใช้ไปแล้ว</span><b class="num" style="font-size:19px">'+int(Sp)+'</b></div>'+
+    '<div><span class="eyebrow" style="display:block">เหลือ</span><b class="num" style="font-size:19px;color:'+(B-Sp<0?'var(--chili)':'var(--onion)')+'">'+int(B-Sp)+'</b></div>'+
+    '</div><div class="bar"><i class="'+(pct>100?'b':(pct>80?'w':''))+'" style="width:'+Math.min(pct,100)+'%"></i></div>'+
+    '<div class="hint">ใช้ไป '+fmt(pct,0)+'% ของงบรอบนี้</div>';
+}
+
+/* ===== ประวัติราคา ===== */
+function renderHist(){
+  if(!S.hist&&S.items.length) S.hist=S.items[0].id;
+  $('#histSel').innerHTML=S.items.map(i=>'<option value="'+i.id+'"'+(i.id===S.hist?' selected':'')+'>'+esc(i.name)+' — '+esc(i.group)+'</option>').join('');
+  const rows=[];
+  S.trips.forEach(t=>t.lines.forEach(l=>{
+    if(l.ing===S.hist&&(+l.price||0)>0) rows.push({date:t.date,group:t.group,price:+l.price,units:+l.units||0});
+  }));
+  rows.sort((a,b)=>a.date<b.date?1:-1);
+  $('#histEmpty').hidden=rows.length>0;
+  $('#histTbl').innerHTML=!rows.length?'':
+    '<thead><tr><th>วันที่</th><th>กลุ่ม</th><th class="num">ราคา/หน่วย</th><th class="num">จำนวน</th><th class="num">รวม</th><th class="num">เทียบครั้งก่อน</th></tr></thead><tbody>'+
+    rows.map(function(r,ix){
+      const prev=rows[ix+1];
+      let d='–';
+      if(prev){const df=r.price-prev.price;
+        d=df===0?'เท่าเดิม':'<span style="color:'+(df>0?'var(--chili)':'var(--onion)')+'">'+(df>0?'+':'')+baht(df)+'</span>';}
+      return '<tr><td>'+thDate(r.date)+'</td><td>'+esc(r.group)+'</td><td class="num">'+baht(r.price)+'</td>'+
+        '<td class="num">'+fmt(r.units,r.units%1?3:0)+'</td><td class="num">'+baht(r.price*r.units)+'</td>'+
+        '<td class="num">'+d+'</td></tr>';}).join('')+'</tbody>';
+}
+
+/* ===== สรุป ===== */
+function renderSum(){
+  const sp=spentByGroup();
+  const B=S.groups.reduce((a,g)=>a+(+S.budgets[g]||0),0);
+  const Sp=S.groups.reduce((a,g)=>a+(sp[g]||0),0);
+  const cm=costedMenus();
+  const fc=cm.length?cm.reduce((a,x)=>a+x.c.fcShop,0)/cm.length:0;
+  const profit=cm.length?cm.reduce((a,x)=>a+x.c.profitShop,0)/cm.length:0;
+  const days=+S.cfg.days||1;
+  const be=profit>0?B/profit/days:0;
+  const tgt=+S.cfg.targetFC||33;
+
+  const bot=142,h=bot-34,lvl=Math.max(0,Math.min(100,fc)),y=bot-h*lvl/100;
+  const f=$('#fill'); f.setAttribute('y',cm.length?y:bot); f.setAttribute('height',cm.length?bot-y:0);
+  f.setAttribute('fill',fc<=tgt?'var(--onion)':(fc<=tgt+7?'var(--ginger)':'var(--chili)'));
+  const ty=bot-h*Math.min(100,tgt)/100;
+  $('#targetLine').setAttribute('y1',ty); $('#targetLine').setAttribute('y2',ty);
+  $('#targetTxt').setAttribute('y',ty-4); $('#targetTxt').textContent='เป้า '+fmt(tgt,0)+'%';
+  $('#fcBig').innerHTML=cm.length?fmt(fc,1)+'<span>%</span>':'–<span>%</span>';
+  $('#fcNote').textContent=!cm.length?'ยังไม่มีเมนูที่ใส่สูตร ไปที่แท็บเมนู & ต้นทุน กดปุ่มสูตรเพื่อผูกวัตถุดิบ'
+    :fc<=tgt?'อยู่ในเป้า คิดจาก '+cm.length+' เมนูที่ใส่สูตรแล้ว'
+    :'สูงกว่าเป้า '+fmt(fc-tgt,1)+' จุด คิดจาก '+cm.length+' เมนูที่ใส่สูตรแล้ว';
+
+  /* ตาราง Food cost แยกหมวด */
+  $('#mcatTbl').innerHTML='<thead><tr><th>หมวดเมนู</th><th class="num">เมนู</th><th class="num">ใส่สูตรแล้ว</th>'+
+    '<th class="num">Food cost เฉลี่ย</th><th class="num">กำไรเฉลี่ย/จาน</th><th class="num">ราคาเฉลี่ย</th></tr></thead><tbody>'+
+    S.mcats.map(function(cat){
+      const list=S.menus.filter(m=>m.cat===cat);
+      if(!list.length) return '';
+      const cs=list.map(m=>menuCost(m)).filter(c=>c.hasRecipe&&c.price>0);
+      const ps=list.map(m=>+m.price||0).filter(p=>p>0);
+      const avgP=ps.length?ps.reduce((a,b)=>a+b,0)/ps.length:0;
+      return '<tr><td>'+esc(cat)+'</td><td class="num">'+list.length+'</td><td class="num">'+cs.length+'</td>'+
+        '<td class="num">'+(cs.length?fmt(cs.reduce((a,c)=>a+c.fcShop,0)/cs.length,1)+'%':'–')+'</td>'+
+        '<td class="num">'+(cs.length?baht(cs.reduce((a,c)=>a+c.profitShop,0)/cs.length):'–')+'</td>'+
+        '<td class="num">'+(avgP?baht(avgP):'–')+'</td></tr>';
+    }).join('')+'</tbody>';
+
+  $('#kSpent').textContent=int(Sp)+' ฿';
+  $('#kSpentSub').textContent=roundTrips().length+' บิลในรอบนี้';
+  $('#kLeft').textContent=int(B-Sp)+' ฿';
+  $('#kLeftSub').textContent='จากงบ '+int(B)+' ฿';
+  $('#kProfit').textContent=cm.length?baht(profit)+' ฿':'–';
+  $('#kProfitSub').textContent=cm.length?'จาก '+cm.length+' เมนูที่ใส่สูตรแล้ว':'ยังไม่มีเมนูที่ใส่สูตร';
+  $('#kBE').textContent=be>0?int(Math.ceil(be)):'–';
+  $('#kBESub').textContent='จาน/วัน จากวันขาย '+int(days)+' วัน';
+
+  const pt=+S.cfg.profitTarget||0,need=profit>0?(B+pt)/profit:0;
+  $('#needBowls').value=profit>0?int(Math.ceil(need))+' จาน/รอบ ('+int(Math.ceil(need/days))+' จาน/วัน)':'ยังคำนวณไม่ได้';
+  $('#needNote').textContent=profit>0
+    ?'คิดจากกำไรเฉลี่ย '+baht(profit)+' บาท/จาน ต้องครอบงบ '+int(B)+' บาท บวกกำไรเป้า '+int(pt)+' บาท'
+    :'ต้องใส่สูตรและมีราคาของจากบิลก่อน จึงจะคำนวณจุดคุ้มทุนได้';
+
+  const cy={};
+  S.trips.filter(t=>/บัตร/.test(t.pay)).forEach(function(t){
+    const c=cardCycle(t.date),k=t.pay+'|'+c.key;
+    if(!cy[k]) cy[k]={pay:t.pay,open:c.open,close:c.close,due:c.due,total:0,n:0};
+    cy[k].total+=tripTotal(t); cy[k].n++;
+  });
+  const rows=Object.keys(cy).map(k=>cy[k]).sort((a,b)=>b.due-a.due||(a.pay<b.pay?-1:1));
+  $('#cardEmpty').hidden=rows.length>0;
+  const today=new Date(); today.setHours(0,0,0,0);
+  $('#cardTbl').innerHTML=!rows.length?'':
+    '<thead><tr><th>บัตร</th><th>รอบบัตร</th><th class="num">บิล</th><th class="num">ยอด</th><th>กำหนดชำระ</th><th></th></tr></thead><tbody>'+
+    rows.map(function(r){
+      const dd=Math.ceil((r.due-today)/86400000);
+      const st=dd<0?'<span class="pill ok">เลยกำหนดแล้ว</span>':(dd<=7?'<span class="pill bad">อีก '+dd+' วัน</span>':'<span class="pill warn">อีก '+dd+' วัน</span>');
+      return '<tr><td>'+esc(r.pay)+'</td>'+
+        '<td>'+r.open.getDate()+' '+TH_M[r.open.getMonth()]+' – '+r.close.getDate()+' '+TH_M[r.close.getMonth()]+'</td>'+
+        '<td class="num">'+r.n+'</td><td class="num"><b>'+baht(r.total)+'</b></td>'+
+        '<td>25 '+TH_M[r.due.getMonth()]+' '+String(r.due.getFullYear()+543).slice(2)+'</td><td>'+st+'</td></tr>';}).join('')+'</tbody>';
+
+  $('#dSpent').textContent=int(Sp)+' ฿';
+  $('#dBud').textContent=B>0?fmt(Sp/B*100,0)+'%':'–';
+  $('#dFC').textContent=cm.length?fmt(fc,1)+'%':'–';
+  $('#dRec').textContent=S.menus.filter(m=>menuCost(m).hasRecipe).length+'/'+S.menus.length;
+  renderHist();
+}
+
+function renderCfg(){
+  ['gp','targetFC','labor','days','profitTarget'].forEach(k=>{$('#'+k).value=S.cfg[k];});
+  $('#tGrp').innerHTML=optList(S.groups); $('#tPay').innerHTML=optList(S.pays);
+  $('#nGrp').innerHTML=optList(S.groups); $('#mCat').innerHTML=optList(S.mcats);
+  if(!$('#tDate').value) $('#tDate').value=iso(new Date());
+}
+function renderAll(){renderRound();renderTrips();renderItems();renderMenus();renderBudget();renderSum();}
+function save(){
+  writeStore(S);
+  const t=$('#saveTag');
+  if(t){const d=new Date();t.textContent='บันทึกแล้ว '+pad(d.getHours())+':'+pad(d.getMinutes());
+    t.style.color='#DE9A16'; clearTimeout(window._st);
+    window._st=setTimeout(()=>{t.style.color='#7FA36A';},1200);}
+}
+
+function show(t){
+  document.querySelectorAll('nav .tab').forEach(b=>b.setAttribute('aria-selected',String(b.dataset.t===t)));
+  document.querySelectorAll('section').forEach(s=>s.classList.remove('on'));
+  $('#s-'+t).classList.add('on');
+  window.scrollTo(0,0);
+}
+document.querySelectorAll('nav .tab').forEach(b=>{b.onclick=()=>show(b.dataset.t);});
+$('#prevR').onclick=()=>{S.round=shiftRound(S.round,-1);save();renderAll();};
+$('#nextR').onclick=()=>{S.round=shiftRound(S.round,1);save();renderAll();};
+$('#thisR').onclick=()=>{S.round=roundKeyOf(iso(new Date()));save();renderAll();};
+
+$('#addTrip').onclick=()=>{
+  const d=$('#tDate').value||iso(new Date());
+  const t={id:uid(),date:d,group:$('#tGrp').value,pay:$('#tPay').value,allGroups:false,q:'',lines:[]};
+  S.trips.push(t); S.openTrip=t.id; S.round=roundKeyOf(d);
+  save();renderAll();show('buy');
+};
+$('#addItem').onclick=()=>{
+  const n=$('#nName').value.trim(); if(!n){$('#nName').focus();return;}
+  S.items.push({id:uid(),name:n,group:$('#nGrp').value,
+    qty:+$('#nQty').value||1,unit:$('#nUnit').value.trim()||'หน่วย'});
+  ['#nName','#nQty','#nUnit'].forEach(s=>{$(s).value='';});
+  save();renderAll();$('#nName').focus();
+};
+$('#addGrp').onclick=()=>{
+  const n=(prompt('ชื่อกลุ่มใหม่ เช่น ตลาดคำเที่ยง')||'').trim();
+  if(!n||S.groups.indexOf(n)>-1)return;
+  S.groups.push(n); S.budgets[n]=0; save();renderCfg();renderAll();
+};
+$('#addPay').onclick=()=>{
+  const n=(prompt('วิธีจ่ายใหม่ (ถ้าเป็นบัตร ให้มีคำว่า บัตร ในชื่อ เช่น บัตร 1234)')||'').trim();
+  if(!n||S.pays.indexOf(n)>-1)return;
+  S.pays.push(n);save();renderCfg();renderAll();
+};
+$('#addMcat').onclick=()=>{
+  const n=(prompt('ชื่อหมวดเมนูใหม่ เช่น เครื่องดื่ม')||'').trim();
+  if(!n||S.mcats.indexOf(n)>-1)return;
+  S.mcats.push(n);save();renderCfg();renderMenus();renderSum();
+};
+$('#addMenu').onclick=()=>{
+  const n=$('#mName').value.trim(); if(!n){$('#mName').focus();return;}
+  S.menus.push({id:uid(),cat:$('#mCat').value,name:n,
+    price:+$('#mPrice').value||0,gprice:+$('#mG').value||0,pack:0,lines:[]});
+  ['#mName','#mPrice','#mG'].forEach(s=>{$(s).value='';});
+  save();renderMenus();renderSum();
+};
+['gp','targetFC','labor','days','profitTarget'].forEach(k=>{
+  $('#'+k).oninput=e=>{S.cfg[k]=+e.target.value||0;save();renderMenus();renderSum();};
+});
+$('#histSel').onchange=e=>{S.hist=e.target.value;save();renderHist();};
+
+/* ===== delegated input ===== */
+document.body.addEventListener('input',function(e){
+  const el=e.target,k=el.dataset.e; if(!k)return;
+  const id=el.dataset.id,ix=+el.dataset.ix,ing=el.dataset.ing,grp=el.dataset.grp;
+  if(k==='pprice'||k==='punits'){
+    const t=trip(id),l=t.lines.filter(x=>x.ing===ing)[0];
+    if(l){
+      if(k==='pprice') l.price=+el.value||0; else l.units=+el.value||0;
+      el.closest('.item').querySelector('.lt').textContent=baht(lineTotal(l));
+      const det=el.closest('details');
+      det.querySelector('summary .acc-sum').textContent=baht(tripTotal(t));
+      det.querySelector('.acc-body .acc-sum').textContent=baht(tripTotal(t))+' บาท';
+      save();renderRound();renderGrpSummary();renderBudget();renderSum();
+    }
+    return;
+  }
+  if(k==='tq'){
+    const t=trip(id); t.q=el.value; S.openTrip=id; save();
+    const pos=el.selectionStart; renderTrips();
+    const nel=document.querySelector('input[data-e="tq"][data-id="'+id+'"]');
+    if(nel){nel.focus();try{nel.setSelectionRange(pos,pos);}catch(err){}}
+    return;
+  }
+  if(k==='td'){trip(id).date=el.value||iso(new Date());save();renderAll();return;}
+  if(k==='in'){item(id).name=el.value;save();return;}
+  if(k==='iq'||k==='ip'){
+    const it=item(id); if(k==='iq') it.qty=+el.value||0; else it.price=+el.value||0;
+    save();
+    const pos=el.selectionStart; renderItems();renderMenus();renderSum();
+    const ne=document.querySelector('input[data-e="'+k+'"][data-id="'+id+'"]');
+    if(ne){ne.focus();try{ne.setSelectionRange(pos,pos);}catch(err){}}
+    return;}
+  if(k==='iu'){item(id).unit=el.value;save();renderMenus();return;}
+  if(k==='mn'){menu(id).name=el.value;save();return;}
+  if(k==='mp'||k==='mg'||k==='mk'){
+    const m=menu(id);
+    if(k==='mp') m.price=+el.value||0;
+    if(k==='mg') m.gprice=+el.value||0;
+    if(k==='mk') m.pack=+el.value||0;
+    save();
+    const pos=el.selectionStart; renderMenus();renderSum();
+    const nel=document.querySelector('input[data-e="'+k+'"][data-id="'+id+'"]');
+    if(nel){nel.focus();try{nel.setSelectionRange(pos,pos);}catch(err){}}
+    return;
+  }
+  if(k==='lq'){menu(id).lines[ix].qty=+el.value||0;save();renderMenus();renderSum();return;}
+  if(k==='bset'){S.budgets[grp]=+el.value||0;save();renderBudget();renderSum();return;}
+});
+
+document.body.addEventListener('change',function(e){
+  const el=e.target,k=el.dataset.e; if(!k)return;
+  const id=el.dataset.id,ix=+el.dataset.ix,ing=el.dataset.ing;
+  if(k==='pick'){
+    const t=trip(id);
+    if(el.checked){ if(!t.lines.some(l=>l.ing===ing)) t.lines.push({ing:ing,price:latestPrice(ing)||0,units:1}); }
+    else t.lines=t.lines.filter(l=>l.ing!==ing);
+    S.openTrip=id;save();renderAll();return;
+  }
+  if(k==='tg'){trip(id).group=el.value;S.openTrip=id;save();renderAll();return;}
+  if(k==='tp'){trip(id).pay=el.value;S.openTrip=id;save();renderAll();return;}
+  if(k==='tall'){trip(id).allGroups=el.checked;S.openTrip=id;save();renderTrips();return;}
+  if(k==='ig'){item(id).group=el.value;save();renderAll();return;}
+  if(k==='mc'){menu(id).cat=el.value;save();renderMenus();renderSum();return;}
+  if(k==='li'){menu(id).lines[ix].ing=el.value;save();renderMenus();renderSum();return;}
+});
+
+document.body.addEventListener('toggle',function(e){
+  const d=e.target;
+  if(d.tagName!=='DETAILS')return;
+  if(d.dataset.e==='tdet'){
+    if(d.open) S.openTrip=d.dataset.id; else if(S.openTrip===d.dataset.id) S.openTrip=null;
+    save();
+  }
+},true);
+
+document.body.addEventListener('click',function(e){
+  const b=e.target.closest('button[data-e]'); if(!b)return;
+  const k=b.dataset.e,id=b.dataset.id,ix=+b.dataset.ix,grp=b.dataset.grp;
+  if(k==='tdel'){ if(!confirm('ลบบิลนี้'))return; S.trips=S.trips.filter(x=>x.id!==id); if(S.openTrip===id)S.openTrip=null; }
+  if(k==='idel'){
+    const used=S.menus.some(m=>m.lines.some(l=>l.ing===id))||S.trips.some(t=>t.lines.some(l=>l.ing===id));
+    if(used&&!confirm('ของนี้ถูกใช้ในสูตรหรือบิลอยู่ ลบแล้วรายการนั้นจะหายไปด้วย ยืนยันลบ'))return;
+    S.items=S.items.filter(x=>x.id!==id);
+    S.menus.forEach(m=>{m.lines=m.lines.filter(l=>l.ing!==id);});
+    S.trips.forEach(t=>{t.lines=t.lines.filter(l=>l.ing!==id);});
+    if(S.hist===id) S.hist=null;
+  }
+  if(k==='mdel'){ if(!confirm('ลบเมนูนี้'))return; S.menus=S.menus.filter(x=>x.id!==id); if(S.openMenu===id)S.openMenu=null; }
+  if(k==='mrec'){ S.openMenu=(S.openMenu===id?null:id); save();renderMenus();return; }
+  if(k==='mclose'){ S.openMenu=null; save();renderMenus();return; }
+  if(k==='gdel'){
+    if(S.groups.length<2){alert('ต้องมีอย่างน้อย 1 กลุ่ม');return;}
+    if(S.items.some(i=>i.group===grp)){alert('ยังมีของในกลุ่มนี้ ย้ายของไปกลุ่มอื่นก่อน');return;}
+    if(S.trips.some(t=>t.group===grp)){alert('ยังมีบิลที่ใช้กลุ่มนี้อยู่');return;}
+    if(!confirm('ลบกลุ่ม '+grp))return;
+    S.groups=S.groups.filter(g=>g!==grp); delete S.budgets[grp];
+  }
+  if(k==='ladd'){
+    if(!S.items.length){alert('เพิ่มของในลิสต์ก่อน');return;}
+    menu(id).lines.push({ing:S.items[0].id,qty:0});
+    save();renderMenus();renderSum();return;
+  }
+  if(k==='ldel'){ menu(id).lines.splice(ix,1); save();renderMenus();renderSum();return; }
+  save();renderCfg();renderAll();
+});
+
+/* ===== backup ===== */
+$('#btnBackup').onclick=()=>{$('#dump').value=JSON.stringify(S);$('#bkNote').textContent='ตอนนี้มี '+S.items.length+' รายการของ · '+S.menus.length+' เมนู · '+S.trips.length+' บิล';show('backup');};
+$('#btnClose').onclick=()=>show('buy');
+$('#btnCopy').onclick=async()=>{
+  const ta=$('#dump');ta.select();
+  try{await navigator.clipboard.writeText(ta.value);}catch(e){try{document.execCommand('copy');}catch(e2){}}
+  $('#bkNote').textContent='คัดลอกแล้ว';
+};
+function applyRestore(txt,how){
+  try{
+    const o=JSON.parse(txt); if(!o.items||!o.trips)throw new Error('bad');
+    S=Object.assign(seed(),o); save();renderCfg();renderAll();
+    $('#dump').value=JSON.stringify(S);
+    $('#bkNote').textContent='กู้ข้อมูลเรียบร้อย · '+S.items.length+' รายการของ · '+S.menus.length+' เมนู · '+S.trips.length+' บิล'+(how?' ('+how+')':'');
+    return true;
+  }catch(err){ $('#bkNote').textContent='ไฟล์หรือข้อความไม่ถูกต้อง ต้องเป็นไฟล์ที่บันทึกจากแอปนี้เท่านั้น'; return false; }
+}
+$('#btnDownload').onclick=()=>{
+  const d=new Date();
+  const name='jokcost-'+d.getFullYear()+pad(d.getMonth()+1)+pad(d.getDate())+'-'+pad(d.getHours())+pad(d.getMinutes())+'.json';
+  try{
+    const blob=new Blob([JSON.stringify(S,null,1)],{type:'application/json'});
+    const url=URL.createObjectURL(blob);
+    const a=document.createElement('a'); a.href=url; a.download=name;
+    document.body.appendChild(a); a.click(); document.body.removeChild(a);
+    setTimeout(()=>URL.revokeObjectURL(url),3000);
+    $('#bkNote').textContent='บันทึกไฟล์ '+name+' แล้ว · ถ้าไม่เห็นไฟล์ ให้ดูในแอป Files > ดาวน์โหลด';
+  }catch(e){ $('#bkNote').textContent='เครื่องนี้ดาวน์โหลดไม่ได้ ให้ใช้ปุ่มคัดลอกแทน'; }
+};
+$('#fileIn').onchange=e=>{
+  const f=e.target.files&&e.target.files[0]; if(!f)return;
+  const r=new FileReader();
+  r.onload=()=>{ $('#dump').value=r.result; applyRestore(r.result,'จากไฟล์ '+f.name); };
+  r.onerror=()=>{ $('#bkNote').textContent='อ่านไฟล์ไม่สำเร็จ'; };
+  r.readAsText(f); e.target.value='';
+};
+$('#btnRestore').onclick=()=>{ applyRestore($('#dump').value,'จากข้อความ'); };
+$('#btnReset').onclick=()=>{
+  if(!confirm('ล้างข้อมูลทั้งหมดและกลับไปใช้ลิสต์เริ่มต้น'))return;
+  S=seed();save();renderCfg();renderAll();
+  $('#dump').value=JSON.stringify(S);$('#bkNote').textContent='ล้างข้อมูลแล้ว';
+};
+
+(async function(){
+  const d=await readStore();
+  if(d&&d.items){S=Object.assign(seed(),d);}
+  if(!S.round)S.round=roundKeyOf(iso(new Date()));
+  if(!S.pays||!S.pays.length)S.pays=PAYS.slice();
+  if(!S.groups||!S.groups.length)S.groups=GROUPS.slice();
+  if(!S.mcats||!S.mcats.length)S.mcats=MCATS.slice();
+  if(!S.budgets)S.budgets=Object.assign({},SEED_BUDGET);
+  renderCfg();renderAll();show('buy');
+})();
+</script>
+</body>
+</html>
